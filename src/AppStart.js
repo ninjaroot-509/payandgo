@@ -8,6 +8,18 @@ import Home from '../screens/Home';
 import Profile from '../screens/Profile';
 import Notification from '../screens/Notification';
 import ScanPay from '../screens/ScanPay';
+import AddCash from '../screens/AddCash';
+import AddCash2 from '../screens/AddCash2';
+import AddCash3 from '../screens/AddCash3';
+import AddCash4 from '../screens/AddCash4';
+import AddCash5 from '../screens/AddCash5';
+import AddCashCredit from '../screens/AddCashCredit';
+import AddCashCredit2 from '../screens/AddCashCredit2';
+import AddCashBank from '../screens/AddCashBank';
+import AddBill from '../screens/AddBill';
+import AlertModal from '../screens/AlertModal';
+import TransferFund from '../screens/TransferFund';
+import ChooseRecipient from '../screens/ChooseRecipient';
 import Statistic from '../screens/Statistic';
 import Check from '../Views/Check';
 import Check2 from '../Views/Check2';
@@ -178,7 +190,7 @@ const AppStart = () => {
 
   return (
     <NavigationContainer>
-      <Stack.Navigator initialRouteName="DrawerNavigationRoutes">
+      <Stack.Navigator initialRouteName="AddBill">
         {/* SplashScreen which will come once for 5 Seconds */}
         <Stack.Screen
           name="SplashScreen"
@@ -195,6 +207,66 @@ const AppStart = () => {
         <Stack.Screen
           name="DrawerNavigationRoutes"
           component={MyTab}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="AddCash"
+          component={AddCash}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="AddCash2"
+          component={AddCash2}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="AddCash3"
+          component={AddCash3}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="AddCash4"
+          component={AddCash4}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="AddCash5"
+          component={AddCash5}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="AddCashCredit"
+          component={AddCashCredit}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="AddCashCredit2"
+          component={AddCashCredit2}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="AddCashBank"
+          component={AddCashBank}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="AddBill"
+          component={AddBill}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="AlertModal"
+          component={AlertModal}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="TransferFund"
+          component={TransferFund}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="ChooseRecipient"
+          component={ChooseRecipient}
           options={{ headerShown: false }}
         />
         {/* page Login */}
