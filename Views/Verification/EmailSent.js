@@ -37,55 +37,46 @@ const Login = ({ navigation }) => {
     //   source={require('../assets/logo.png')}//changement du background image
       style={styles.backgroundImage}>
         <View style={styles.container}>
-            <View style={{alignItems: 'center', paddingTop: 70}}>
-              <View style={{width: width / 1.8, height: 3.5, backgroundColor: '#313552', justifyContent: 'center'}}>
-                <View style={{width: width / 5, height: 3.5, backgroundColor: '#B09DFB'}} />
-              </View>
-            </View> 
-          <View style={{paddingVertical: 90, paddingHorizontal: 17}}>
-              <View style={{alignItems: 'center', padding: 40}}>
+          <View style={{paddingVertical: 110, paddingHorizontal: 17}}>
+            <View style={{alignItems: 'center', padding: 50}}>
                 <Image style={{
                         width: 120,
                         height: 133,
                         borderRadius: 50 
                     }} 
-                    source={require('../assets/check2.png')}/>
+                    source={require('../../assets/mailbox.png')}/>
               </View>
-            <View style={{alignItems: 'center'}}>
-                <Text style={{
-                    fontWeight: '700',
+            <View style={{paddingVertical: 20}}>
+            <Text style={{
+                    fontWeight: '500',
                     color: '#ffffff',
-                    fontSize: 24,
-                  }}>Processing Verification</Text>
-                  <View style={{alignItems: 'center', paddingHorizontal: 5, paddingVertical: 5}}>
-                    <Text style={{
-                        fontWeight: '500',
-                        color: '#ffffff',
-                        fontSize: 16,
-                        textAlign: 'center'
-                    }}>Your identity is being verified. You will receive a verification code once the verification is complete. Choose a verification method to continue</Text>
-                  </View>
+                    fontSize: 14,
+                    textAlign: 'center'
+                    }}>We have sent to your email address, the instructions to recover your password</Text>
             </View>
-          </View>
-          <View style={{alignItems: 'center', paddingHorizontal: 17}}>
-              <View style={{padding: 7}}>
+            <View style={{padding: 12, alignItems: 'center'}}>
                 <TouchableOpacity activeOpacity={0.8} style={{width: width / 1.1, backgroundColor: '#FB9DB9', alignItems: 'center', justifyContent: 'center', borderRadius: 10, padding: 15}}>
                   <Text style={{
                     color: '#010629',
                     fontWeight: '700',
                     fontSize: 14,
-                  }}>Send via email</Text>
+                  }}>Open email app</Text>
                 </TouchableOpacity>
               </View>
-              <View style={{padding: 7}}>
-                <TouchableOpacity activeOpacity={0.8} style={{width: width / 1.1, backgroundColor: '#FDDEE7', alignItems: 'center', justifyContent: 'center', borderRadius: 10, padding: 15}}>
-                  <Text style={{
-                    color: '#010629',
-                    fontWeight: '700',
-                    fontSize: 14,
-                  }}>Send via sms</Text>
-                </TouchableOpacity>
-              </View>
+          </View>
+          <View style={{alignItems: 'center', paddingVertical: 40, paddingHorizontal: 17}}>
+              <TouchableOpacity style={{alignItems: 'center'}}>
+                <Text style={{
+                  fontWeight: '500',
+                  color: '#ffffff',
+                  fontSize: 14,
+                }}>Didn't receive the email? Check your spam filter or</Text>
+                <Text style={{
+                  fontWeight: '500',
+                  color: '#6BC9F1',
+                  fontSize: 14,
+                }}>use another email address</Text>
+              </TouchableOpacity>
             </View>
         </View>
       </ImageBackground>

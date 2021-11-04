@@ -1,35 +1,38 @@
 import React, { useState, useEffect } from 'react';
-import Login from '../Views/Login';
-import Signup from '../Views/Signup';
-import Signup2 from '../Views/Signup2';
-import Signup3 from '../Views/Signup3';
-import Signup4 from '../Views/Signup4';
-import Home from '../screens/Home';
-import Profile from '../screens/Profile';
-import Notification from '../screens/Notification';
-import ScanPay from '../screens/ScanPay';
-import AddCash from '../screens/AddCash';
-import AddCash2 from '../screens/AddCash2';
-import AddCash3 from '../screens/AddCash3';
-import AddCash4 from '../screens/AddCash4';
-import AddCash5 from '../screens/AddCash5';
-import AddCashCredit from '../screens/AddCashCredit';
-import AddCashCredit2 from '../screens/AddCashCredit2';
-import AddCashBank from '../screens/AddCashBank';
-import AddBill from '../screens/AddBill';
-import AlertModal from '../screens/AlertModal';
-import TransferFund from '../screens/TransferFund';
-import ChooseRecipient from '../screens/ChooseRecipient';
-import Statistic from '../screens/Statistic';
-import Check from '../Views/Check';
-import Check2 from '../Views/Check2';
-import CreatePin from '../Views/CreatePin';
-import ForgotPassword from '../Views/ForgotPassword';
-import ForgotPassword2 from '../Views/ForgotPassword2';
-import ForgotPassword3 from '../Views/ForgotPassword3';
-import ForgotPassword4 from '../Views/ForgotPassword4';
-import EmailSent from '../Views/EmailSent';
-import NewPassword from '../Views/NewPassword';
+import Login from '../Views/Auth/Login';
+import Signup from '../Views/Auth/Signup';
+import Signup2 from '../Views/Auth/Signup2';
+import Signup3 from '../Views/Auth/Signup3';
+import Signup4 from '../Views/Auth/Signup4';
+import Home from '../screens/HomePage/Home';
+import Profile from '../screens/Profile/Profile';
+import Notification from '../screens/Notification/Notification';
+import ScanPay from '../screens/ScanPay/ScanPay';
+import AddCash from '../screens/AddCash/AddCash';
+import AddCash2 from '../screens/AddCash/AddCash2';
+import AddCash3 from '../screens/AddCash/AddCash3';
+import AddCash4 from '../screens/AddCash/AddCash4';
+import AddCash5 from '../screens/AddCash/AddCash5';
+import AddCashCredit from '../screens/AddCash/AddCashCredit';
+import AddCashCredit2 from '../screens/AddCash/AddCashCredit2';
+import AddCashBank from '../screens/AddCash/AddCashBank';
+import AddBill from '../screens/AddBill/AddBill';
+import AlertModal from '../screens/AlertModal/AlertModal';
+import TransferFund from '../screens/Transfer/TransferFund';
+import ChooseRecipient from '../screens/Recipient/ChooseRecipient';
+import MethodPaiment from '../screens/Paiment/MethodPaiment';
+import MethodPaiment2 from '../screens/Paiment/MethodPaiment2';
+import ManageWallet from '../screens/ManageWallet/ManageWallet';
+import Statistic from '../screens/Statistic/Statistic';
+import Check from '../Views/Verification/Check';
+import Check2 from '../Views/Verification/Check2';
+import CreatePin from '../Views/Pin/CreatePin';
+import ForgotPassword from '../Views/Password/ForgotPassword';
+import ForgotPassword2 from '../Views/Password/ForgotPassword2';
+import ForgotPassword3 from '../Views/Password/ForgotPassword3';
+import ForgotPassword4 from '../Views/Password/ForgotPassword4';
+import EmailSent from '../Views/Verification/EmailSent';
+import NewPassword from '../Views/Password/NewPassword';
 import SplashScreen from '../Views/SplashScreen';
 import OnStart from '../Views/OnStart/OnStart';
 import { NavigationContainer } from '@react-navigation/native';
@@ -190,7 +193,7 @@ const AppStart = () => {
 
   return (
     <NavigationContainer>
-      <Stack.Navigator initialRouteName="AddBill">
+      <Stack.Navigator initialRouteName="DrawerNavigationRoutes">
         {/* SplashScreen which will come once for 5 Seconds */}
         <Stack.Screen
           name="SplashScreen"
@@ -267,6 +270,21 @@ const AppStart = () => {
         <Stack.Screen
           name="ChooseRecipient"
           component={ChooseRecipient}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="MethodPaiment"
+          component={MethodPaiment}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="MethodPaiment2"
+          component={MethodPaiment2}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="ManageWallet"
+          component={ManageWallet}
           options={{ headerShown: false }}
         />
         {/* page Login */}

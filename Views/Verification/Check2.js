@@ -37,6 +37,11 @@ const Login = ({ navigation }) => {
     //   source={require('../assets/logo.png')}//changement du background image
       style={styles.backgroundImage}>
         <View style={styles.container}>
+            <View style={{alignItems: 'center', paddingTop: 70}}>
+              <View style={{width: width / 1.8, height: 3.5, backgroundColor: '#313552', justifyContent: 'center'}}>
+                <View style={{width: width / 5, height: 3.5, backgroundColor: '#B09DFB'}} />
+              </View>
+            </View> 
           <View style={{paddingVertical: 90, paddingHorizontal: 17}}>
               <View style={{alignItems: 'center', padding: 40}}>
                 <Image style={{
@@ -44,25 +49,25 @@ const Login = ({ navigation }) => {
                         height: 133,
                         borderRadius: 50 
                     }} 
-                    source={require('../assets/secure.png')}/>
+                    source={require('../../assets/check2.png')}/>
               </View>
             <View style={{alignItems: 'center'}}>
                 <Text style={{
                     fontWeight: '700',
                     color: '#ffffff',
                     fontSize: 24,
-                  }}>Forgotten password ?</Text>
+                  }}>Processing Verification</Text>
                   <View style={{alignItems: 'center', paddingHorizontal: 5, paddingVertical: 5}}>
                     <Text style={{
                         fontWeight: '500',
                         color: '#ffffff',
                         fontSize: 16,
                         textAlign: 'center'
-                    }}>To reset your password, please choose one of the following options</Text>
+                    }}>Your identity is being verified. You will receive a verification code once the verification is complete. Choose a verification method to continue</Text>
                   </View>
             </View>
           </View>
-          <View style={{paddingTop: 20, alignItems: 'center', paddingHorizontal: 17}}>
+          <View style={{alignItems: 'center', paddingHorizontal: 17}}>
               <View style={{padding: 7}}>
                 <TouchableOpacity activeOpacity={0.8} style={{width: width / 1.1, backgroundColor: '#FB9DB9', alignItems: 'center', justifyContent: 'center', borderRadius: 10, padding: 15}}>
                   <Text style={{

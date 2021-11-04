@@ -116,7 +116,7 @@ const HomeScreen = ({ navigation }) => {
                       <View style={{alignItems: 'center'}}>
                         <Image
                           style={{width: width / 1.15, height: 170, borderRadius: 24, paddingHorizontal: 5}}
-                          source={require('../assets/gradient.png')}
+                          source={require('../../assets/gradient.png')}
                         />
                       </View>
                       <View style={{position:'absolute', justifyContent: 'center', paddingHorizontal: 8}}>

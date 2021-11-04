@@ -30,85 +30,79 @@ import { Entypo } from 'react-native-vector-icons';
 import { Card } from 'react-native-paper';
 const {width, height} = Dimensions.get('window');
 
-const Login = ({ navigation }) => {
+const AddBill2 = ({ navigation }) => {
 
   return (
     <ImageBackground
-      source={require('../assets/logo.png')}//changement du background image
+      // source={require('../assets/logo.png')}//changement du background image
       style={styles.backgroundImage}>
         <View style={styles.container}>
-          <View style={{paddingVertical: height / 4.5, paddingHorizontal: 17}}>
+        <View style={styles.header}>
+        <View style={styles.headertitle}>
+          <View style={{justifyContent: 'center'}}>
+            <TouchableOpacity style={{marginHorizontal: 5}}>
+                <AntDesign
+                  name="left"
+                  size={19}
+                  style={{ color: '#ffffff' }}
+                />
+              </TouchableOpacity>
+          </View>
+          <View style={{justifyContent: 'center'}}>
+                <Text style={{
+                        fontWeight: '700',
+                        color: '#ffffff',
+                        fontSize: 20,
+                        textAlign: 'left'
+                    }}>Add a bill</Text>
+                  </View>
+          <View style={{width: 20, height: 20}}></View>
+          </View>
+        </View>
+          <View style={{paddingHorizontal: 17}}>
             <View style={{paddingVertical: 20}}>
                 <Text style={{
-                    fontWeight: '700',
-                    color: '#ffffff',
-                    fontSize: 24,
-                  }}>It's Good to see you again</Text>
+                  fontWeight: '500',
+                  color: '#ffffff',
+                  fontSize: 14,
+                }}>Get started by entering your bill details below to add it to pay & go</Text>
             </View>
             <View style={{alignItems: 'center', padding: 8}}>
               <TextInput
-                  placeholder={'Phone number or email'}
+                  placeholder={'Select the bill provider'}
                   placeholderTextColor={'white'}
-                  secureTextEntry={true}
                   style={styles.input}
                   returnKeyType="next"
                 />
             </View>
             <View style={{alignItems: 'center', padding: 8}}>
               <TextInput
-                  placeholder={'Your password'}
+                  placeholder={'Your name'}
                   placeholderTextColor={'white'}
-                  secureTextEntry={true}
+                  style={styles.input}
+                  returnKeyType="next"
+                />
+            </View>
+            <View style={{alignItems: 'center', padding: 8}}>
+              <TextInput
+                  placeholder={'Client account number'}
+                  placeholderTextColor={'white'}
                   style={styles.input}
                   returnKeyType="next"
                 />
             </View>
           </View>
-          <View style={{alignItems: 'center', paddingVertical: 40, paddingHorizontal: 17}}>
-              <View style={{alignItems: 'center'}}>
-                <Text style={{
-                    fontWeight: '500',
-                    color: '#ffffff',
-                    fontSize: 14,
-                  }}>By continuing, you agree to the Pay & Go</Text>
-                  <View style={{flexDirection: 'row'}}>
-                  <Text style={{
-                    fontWeight: '500',
-                    color: '#6BC9F1',
-                    fontSize: 14,}}>Terms and Conditions</Text>
-                    <Text style={{
-                      fontWeight: '500',
-                      color: '#ffffff',
-                      marginHorizontal: 5,
-                      fontSize: 14,}}>and</Text>
-                    <Text style={{
-                      fontWeight: '500',
-                      color: '#6BC9F1',
-                      fontSize: 14,}}>Privacy Policy</Text>
-                  </View>
-              </View>
+          <View style={{alignItems: 'center', paddingVertical: 25, paddingHorizontal: 17}}>
               <View style={{padding: 7}}>
                 <TouchableOpacity activeOpacity={0.8} style={{width: width / 1.1, backgroundColor: '#FB9DB9', alignItems: 'center', justifyContent: 'center', borderRadius: 10, padding: 15}}>
                   <Text style={{
                     color: '#010629',
                     fontWeight: '700',
                     fontSize: 14,
-                  }}>Sign In</Text>
+                  }}>Continue</Text>
                 </TouchableOpacity>
               </View>
-              <TouchableOpacity onPress={() => navigation.replace('Signup')} style={{flexDirection: 'row'}}>
-                <Text style={{
-                  fontWeight: '500',
-                  color: '#ffffff',
-                  fontSize: 14,
-                }}>Don't have an account yet?</Text>
-                <Text style={{
-                  fontWeight: '500',
-                  color: '#FB9DB9',
-                  fontSize: 14,
-                  marginHorizontal: 5
-                }}>Get started</Text>
-              </TouchableOpacity>
+              
             </View>
         </View>
       </ImageBackground>
@@ -125,7 +119,16 @@ const styles = StyleSheet.create({
     backgroundColor: '#010629'
   },
   container: {
-    flex: 1,
+    flex: 1
+  },
+  header: {
+    justifyContent: 'center',
+    paddingVertical: 40
+  },
+  headertitle: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingHorizontal: 15,
   },
   input: {
     width: width / 1.1,
@@ -147,4 +150,4 @@ const styles = StyleSheet.create({
   }
 });
 
-export default Login;
+export default AddBill2;

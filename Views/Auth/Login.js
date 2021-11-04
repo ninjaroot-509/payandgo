@@ -34,48 +34,80 @@ const Login = ({ navigation }) => {
 
   return (
     <ImageBackground
-    //   source={require('../assets/logo.png')}//changement du background image
+      // source={require('../assets/logo.png')}//changement du background image
       style={styles.backgroundImage}>
         <View style={styles.container}>
-          <View style={{paddingVertical: 110, paddingHorizontal: 17}}>
-            <View style={{alignItems: 'center', padding: 50}}>
-                <Image style={{
-                        width: 120,
-                        height: 133,
-                        borderRadius: 50 
-                    }} 
-                    source={require('../assets/mailbox.png')}/>
-              </View>
+          <View style={{paddingVertical: height / 4.5, paddingHorizontal: 17}}>
             <View style={{paddingVertical: 20}}>
-            <Text style={{
+                <Text style={{
+                    fontWeight: '700',
+                    color: '#ffffff',
+                    fontSize: 24,
+                  }}>It's Good to see you again</Text>
+            </View>
+            <View style={{alignItems: 'center', padding: 8}}>
+              <TextInput
+                  placeholder={'Phone number or email'}
+                  placeholderTextColor={'white'}
+                  secureTextEntry={true}
+                  style={styles.input}
+                  returnKeyType="next"
+                />
+            </View>
+            <View style={{alignItems: 'center', padding: 8}}>
+              <TextInput
+                  placeholder={'Your password'}
+                  placeholderTextColor={'white'}
+                  secureTextEntry={true}
+                  style={styles.input}
+                  returnKeyType="next"
+                />
+            </View>
+          </View>
+          <View style={{alignItems: 'center', paddingVertical: 40, paddingHorizontal: 17}}>
+              <View style={{alignItems: 'center'}}>
+                <Text style={{
                     fontWeight: '500',
                     color: '#ffffff',
                     fontSize: 14,
-                    textAlign: 'center'
-                    }}>We have sent to your email address, the instructions to recover your password</Text>
-            </View>
-            <View style={{padding: 12, alignItems: 'center'}}>
+                  }}>By continuing, you agree to the Pay & Go</Text>
+                  <View style={{flexDirection: 'row'}}>
+                  <Text style={{
+                    fontWeight: '500',
+                    color: '#6BC9F1',
+                    fontSize: 14,}}>Terms and Conditions</Text>
+                    <Text style={{
+                      fontWeight: '500',
+                      color: '#ffffff',
+                      marginHorizontal: 5,
+                      fontSize: 14,}}>and</Text>
+                    <Text style={{
+                      fontWeight: '500',
+                      color: '#6BC9F1',
+                      fontSize: 14,}}>Privacy Policy</Text>
+                  </View>
+              </View>
+              <View style={{padding: 7}}>
                 <TouchableOpacity activeOpacity={0.8} style={{width: width / 1.1, backgroundColor: '#FB9DB9', alignItems: 'center', justifyContent: 'center', borderRadius: 10, padding: 15}}>
                   <Text style={{
                     color: '#010629',
                     fontWeight: '700',
                     fontSize: 14,
-                  }}>Open email app</Text>
+                  }}>Sign In</Text>
                 </TouchableOpacity>
               </View>
-          </View>
-          <View style={{alignItems: 'center', paddingVertical: 40, paddingHorizontal: 17}}>
-              <TouchableOpacity style={{alignItems: 'center'}}>
+              <TouchableOpacity onPress={() => navigation.replace('Signup')} style={{flexDirection: 'row'}}>
                 <Text style={{
                   fontWeight: '500',
                   color: '#ffffff',
                   fontSize: 14,
-                }}>Didn't receive the email? Check your spam filter or</Text>
+                }}>Don't have an account yet?</Text>
                 <Text style={{
                   fontWeight: '500',
-                  color: '#6BC9F1',
+                  color: '#FB9DB9',
                   fontSize: 14,
-                }}>use another email address</Text>
+                  marginHorizontal: 5
+                }}>Get started</Text>
               </TouchableOpacity>
             </View>
         </View>

@@ -34,7 +34,7 @@ const Login = ({ navigation }) => {
 
   return (
     <ImageBackground
-    //   source={require('../assets/logo.png')}//changement du background image
+    //   source={require('../../assets/logo.png')}//changement du background image
       style={styles.backgroundImage}>
         <View style={styles.container}>
         <View style={styles.header}>
@@ -48,43 +48,50 @@ const Login = ({ navigation }) => {
                 />
               </TouchableOpacity>
           </View>
-          </View>
-        </View>
-          <View style={{paddingHorizontal: 17}}>
-            <View style={{paddingVertical: 5, alignItems: 'center'}}>
-                <View style={{paddingVertical: 45}}>
-                    <Image style={{
-                        width: 205,
-                        height: 170,
-                        borderRadius: 22
-                    }} 
-                    source={require('../assets/addmoney2.png')}/>
-                </View>
-                  <View style={{paddingVertical: 5}}>
-                  <Text style={{
+          <View style={{justifyContent: 'center'}}>
+                <Text style={{
                         fontWeight: '700',
                         color: '#ffffff',
                         fontSize: 20,
                         textAlign: 'left'
-                    }}>Add funds per bank</Text>
+                    }}>Saved payment method</Text>
+                  </View>
+          <View style={{width: 20, height: 20}}></View>
+          </View>
+        </View>
+          <View style={{paddingHorizontal: 17}}>
+            <View style={{paddingVertical: 5, alignItems: 'center'}}>
+                <View style={{padding: 10}}>
+                    <Image style={{
+                        width: 214,
+                        height: 109,
+                    }} 
+                    source={require('../../assets/addcard.png')}/>
+                </View>
+                  <View style={{paddingVertical: 5}}>
                     <Text style={{
                         fontWeight: '500',
                         color: '#ffffff',
                         fontSize: 16,
                         textAlign: 'left'
-                    }}>To continue, please select the location of your bank</Text>
+                    }}>You can select one of the payment methods you have saved to make the payment or you can choose to add a new one.</Text>
                   </View>
             </View>
-            <View style={{paddingVertical: 5}}>
+            <View style={{paddingVertical: 30}}>
                 <View style={{alignItems: 'center', padding: 8}}>
-                    <TouchableOpacity style={{width: width / 1.1, borderWidth: 1, borderColor: '#B09DFB', justifyContent: 'center', borderRadius: 12, padding: 15}}>
-                        <View style={{flexDirection: 'row', padding: 5, justifyContent: 'space-between'}}>
-                            <View style={{}}>
-                                <Text style={{
-                                    color: '#ffffff',
-                                    fontWeight: '700',
-                                    fontSize: 20,
-                                }}>Local bank</Text>
+                    <TouchableOpacity style={{width: width + 10, borderWidth: 0.9, borderColor: '#313552', justifyContent: 'center', padding: 15}}>
+                        <View style={{flexDirection: 'row', paddingHorizontal: 5, justifyContent: 'space-between'}}>
+                            <View style={{flexDirection: 'row'}}>
+                                <View style={{justifyContent: 'center'}}>
+                                    <Ionicons name="card-outline" size={20} style={{ color: '#B09DFB' }} />
+                                </View>
+                                <View style={{justifyContent: 'center', paddingHorizontal: 10}}>
+                                    <Text style={{
+                                        color: '#B09DFB',
+                                        fontWeight: '500',
+                                        fontSize: 16,
+                                    }}>000*********</Text>
+                                </View>
                             </View>
                             <View style={{justifyContent: 'center'}}>
                                 <AntDesign name="right" size={20} style={{ color: '#B09DFB' }} />
@@ -92,22 +99,22 @@ const Login = ({ navigation }) => {
                         </View>
                         </TouchableOpacity>
                     </View>
-                    <View style={{alignItems: 'center', padding: 8}}>
-                        <TouchableOpacity style={{width: width / 1.1, borderWidth: 1, borderColor: '#B09DFB', justifyContent: 'center', borderRadius: 15, padding: 15}}>
-                            <View style={{flexDirection: 'row', padding: 5, justifyContent: 'space-between'}}>
-                                <View style={{}}>
-                                    <Text style={{
-                                        color: '#ffffff',
-                                        fontWeight: '700',
-                                        fontSize: 20,
-                                    }}>Bank located in the US</Text>
-                                </View>
-                                <View style={{justifyContent: 'center'}}>
-                                    <AntDesign name="right" size={20} style={{ color: '#B09DFB' }} />
-                                </View>
-                            </View>
-                        </TouchableOpacity>
-                </View>
+            </View>
+            <View style={{alignItems: 'center', paddingTop: 150}}>
+                <TouchableOpacity activeOpacity={0.8} style={{width: width / 1.1, backgroundColor: '#FB9DB9', borderRadius: 10, padding: 15}}>
+                  <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+                      <View>
+                        <Text style={{
+                            color: '#010629',
+                            fontWeight: '700',
+                            fontSize: 14,
+                        }}>Add a new payment method</Text>
+                      </View>
+                      <View>
+                        <AntDesign name="plus" size={18} style={{ color: '#010629' }} />
+                      </View>
+                  </View>
+                </TouchableOpacity>
             </View>
           </View>
         </View>

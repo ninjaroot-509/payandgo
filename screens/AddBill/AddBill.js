@@ -5,24 +5,19 @@ import {
   StatusBar,
   StyleSheet,
   ActivityIndicator,
-  Animated,
   Dimensions,
   FlatList,
   TouchableWithoutFeedback,
   TouchableOpacity,
   Image,
   TextInput,
-  AsyncImage,
   Text,
-  SearchBar,
   ImageBackground
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
-import { useScrollToTop } from '@react-navigation/native';
 import { FontAwesome } from 'react-native-vector-icons';
 import { MaterialCommunityIcons } from 'react-native-vector-icons';
 import { AntDesign } from 'react-native-vector-icons';
-import Constants from 'expo-constants';
 import { FontAwesome5 } from 'react-native-vector-icons';
 import { Ionicons } from 'react-native-vector-icons';
 import { Entypo } from 'react-native-vector-icons';
@@ -34,7 +29,7 @@ const Login = ({ navigation }) => {
 
   return (
     <ImageBackground
-    //   source={require('../assets/logo.png')}//changement du background image
+    //   source={require('../../assets/logo.png')}//changement du background image
       style={styles.backgroundImage}>
         <View style={styles.container}>
         <View style={styles.header}>
@@ -57,7 +52,7 @@ const Login = ({ navigation }) => {
                         width: 205,
                         height: 170,
                     }} 
-                    source={require('../assets/addbill.png')}/>
+                    source={require('../../assets/addbill.png')}/>
                 </View>
                   <View style={{paddingVertical: 5}}>
                     <Text style={{

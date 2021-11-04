@@ -16,11 +16,11 @@ import { ScrollView } from 'react-native-gesture-handler';
 import { FontAwesome } from 'react-native-vector-icons';
 import { FontAwesome5 } from 'react-native-vector-icons';
 import { AntDesign } from 'react-native-vector-icons';
-import { getUser, removeUserSession } from '../Components/Common/Auth/Sessions';
+import { getUser, removeUserSession } from '../../Components/Common/Auth/Sessions';
 import { Dimensions } from "react-native";
 const {width, height} = Dimensions.get('window');
 
-export default function ScanPay({ navigation }) {
+export default function Profile({ navigation }) {
 
   return (
     <View style={styles.container}>
