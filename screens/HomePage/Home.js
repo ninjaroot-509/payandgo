@@ -417,7 +417,8 @@ const styles = StyleSheet.create({
   },
   header: {
     justifyContent: 'center',
-    paddingVertical: 20
+    paddingTop: 40,
+    paddingBottom: 20
   },
   headertitle: {
     flexDirection: 'row',

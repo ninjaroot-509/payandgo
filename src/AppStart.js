@@ -6,6 +6,7 @@ import Signup3 from '../Views/Auth/Signup3';
 import Signup4 from '../Views/Auth/Signup4';
 import Home from '../screens/HomePage/Home';
 import Profile from '../screens/Profile/Profile';
+import ProfileUpdate from '../screens/Profile/ProfileUpdate';
 import Notification from '../screens/Notification/Notification';
 import ScanPay from '../screens/ScanPay/ScanPay';
 import AddCash from '../screens/AddCash/AddCash';
@@ -23,10 +24,18 @@ import ChooseRecipient from '../screens/Recipient/ChooseRecipient';
 import MethodPaiment from '../screens/Paiment/MethodPaiment';
 import MethodPaiment2 from '../screens/Paiment/MethodPaiment2';
 import ManageWallet from '../screens/ManageWallet/ManageWallet';
-import Statistic from '../screens/Statistic/Statistic';
+import Transaction from '../screens/Transaction/Transaction';
+import TransactionDetail from '../screens/Transaction/TransactionDetail';
+import Beneficiary from '../screens/Beneficiary/Beneficiary';
+import AddBeneficiary from '../screens/Beneficiary/AddBeneficiary';
+import AddBeneficiary2 from '../screens/Beneficiary/AddBeneficiary2';
+import CashRequest from '../screens/CashRequest/CashRequest';
+import CashRequestDetail from '../screens/CashRequest/CashRequestDetail';
 import Check from '../Views/Verification/Check';
 import Check2 from '../Views/Verification/Check2';
 import CreatePin from '../Views/Pin/CreatePin';
+import ChangePin from '../Views/Pin/ChangePin';
+import ChangeLangue from '../Views/Language/ChangeLangue';
 import ForgotPassword from '../Views/Password/ForgotPassword';
 import ForgotPassword2 from '../Views/Password/ForgotPassword2';
 import ForgotPassword3 from '../Views/Password/ForgotPassword3';
@@ -87,8 +96,8 @@ function MyTab({ navigation, route }) {
       />
       <Tab.Screen
         options={{ headerShown: false }}
-        name="Statistic"
-        component={Statistic}
+        name="Transaction"
+        component={Transaction}
       />
       <Tab.Screen
         options={{ headerShown: false }}
@@ -146,7 +155,7 @@ function MyTabBar({ state, descriptors, navigation }) {
                   iconName = isFocused ? 'ios-wallet-sharp' : 'ios-wallet-outline';
                 } else if (label === 'ScanPay') {
                   iconName = isFocused ? 'scan-sharp' : 'scan-sharp';
-                } else if (label === 'Statistic') {
+                } else if (label === 'Transaction') {
                   iconName = isFocused ? 'stats-chart' : 'stats-chart';
                 } else if (label === 'Profile') {
                   iconName = isFocused ? 'ios-person-sharp' : 'ios-person-outline';
@@ -193,7 +202,7 @@ const AppStart = () => {
 
   return (
     <NavigationContainer>
-      <Stack.Navigator initialRouteName="DrawerNavigationRoutes">
+      <Stack.Navigator initialRouteName="ChangeLangue">
         {/* SplashScreen which will come once for 5 Seconds */}
         <Stack.Screen
           name="SplashScreen"
@@ -207,6 +216,46 @@ const AppStart = () => {
           options={{ headerShown: false }}
         />
         {/* Navigation Drawer as a landing page */}
+        <Stack.Screen
+          name="ProfileUpdate"
+          component={ProfileUpdate}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="Beneficiary"
+          component={Beneficiary}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="AddBeneficiary"
+          component={AddBeneficiary}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="AddBeneficiary2"
+          component={AddBeneficiary2}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="CashRequest"
+          component={CashRequest}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="CashRequestDetail"
+          component={CashRequestDetail}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="ChangePin"
+          component={ChangePin}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="ChangeLangue"
+          component={ChangeLangue}
+          options={{ headerShown: false }}
+        />
         <Stack.Screen
           name="DrawerNavigationRoutes"
           component={MyTab}
@@ -285,6 +334,11 @@ const AppStart = () => {
         <Stack.Screen
           name="ManageWallet"
           component={ManageWallet}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="TransactionDetail"
+          component={TransactionDetail}
           options={{ headerShown: false }}
         />
         {/* page Login */}
