@@ -31,6 +31,13 @@ import AddBeneficiary from '../screens/Beneficiary/AddBeneficiary';
 import AddBeneficiary2 from '../screens/Beneficiary/AddBeneficiary2';
 import CashRequest from '../screens/CashRequest/CashRequest';
 import CashRequestDetail from '../screens/CashRequest/CashRequestDetail';
+import TopUp from '../screens/TopUp/TopUp';
+import TopUp2 from '../screens/TopUp/TopUp2';
+import TopUp3 from '../screens/TopUp/TopUp3';
+import CashOut from '../screens/CashOut/CashOut';
+import CashOut2 from '../screens/CashOut/CashOut2';
+import CashOut3 from '../screens/CashOut/CashOut3';
+import CashOut4 from '../screens/CashOut/CashOut4';
 import Check from '../Views/Verification/Check';
 import Check2 from '../Views/Verification/Check2';
 import CreatePin from '../Views/Pin/CreatePin';
@@ -202,7 +209,7 @@ const AppStart = () => {
 
   return (
     <NavigationContainer>
-      <Stack.Navigator initialRouteName="ChangeLangue">
+      <Stack.Navigator initialRouteName="SplashScreen">
         {/* SplashScreen which will come once for 5 Seconds */}
         <Stack.Screen
           name="SplashScreen"
@@ -254,6 +261,41 @@ const AppStart = () => {
         <Stack.Screen
           name="ChangeLangue"
           component={ChangeLangue}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="TopUp"
+          component={TopUp}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="TopUp2"
+          component={TopUp2}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="TopUp3"
+          component={TopUp3}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="CashOut"
+          component={CashOut}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="CashOut2"
+          component={CashOut2}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="CashOut3"
+          component={CashOut3}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="CashOut4"
+          component={CashOut4}
           options={{ headerShown: false }}
         />
         <Stack.Screen
