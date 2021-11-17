@@ -10,7 +10,7 @@ import { Ionicons } from 'react-native-vector-icons';
 import { Entypo } from 'react-native-vector-icons';
 const {width, height} = Dimensions.get('window');
 
-export default function App() {
+export default function ScanPay() {
   const [hasPermission, setHasPermission] = useState(null);
   const [scanned, setScanned] = useState(false);
   const [text, setText] = useState('Not yet scanned')
@@ -118,6 +118,7 @@ const styles = StyleSheet.create({
   maintext: {
     fontSize: 16,
     margin: 20,
+    color: '#ffffff'
   },
   barcodebox: {
     alignItems: 'center',

@@ -4,25 +4,157 @@ import {
   // removeUserSession
 } from './Auth/Sessions';
 
-const url = 'https://cool.com/api/';
+const url = 'https://mypayandgo.com/api/';
 const config = { headers: { 'Content-Type': 'application/json' } };
 
-const getProfile = (pk) =>
-  axios.get(`${url}profile/?pk=${pk}`, config).then((res) => res.data);
+//parti GET
+const getMyWallet = () =>
+  axios.get(`${url}v1/myWallet`, config).then((res) => res.data);
+
+const getMytransactions = () =>
+  axios.get(`${url}v1/mytransactions`, config).then((res) => res.data);
+
+const getMyBeneficiaries = () =>
+  axios.get(`${url}v1/myBeneficiaries`, config).then((res) => res.data);
+
+const getMyBankData = () =>
+  axios.get(`${url}v1/myBankData`, config).then((res) => res.data);
+
+const getAccountInfo = () =>
+  axios.get(`${url}v1/accountInfo`, config).then((res) => res.data);
+
+const getAllbank = () =>
+  axios.get(`${url}v1/allbank`, config).then((res) => res.data);
+
+const getAllwallet = () =>
+  axios.get(`${url}v1/allwallet`, config).then((res) => res.data);
+
+const getProfilUser = () =>
+  axios.get(`${url}v1/profilUser`, config).then((res) => res.data);
 //parti POST
-const postInfo = (pk, last_name, first_name) =>
-  axios
-    .post(
-      `${url}info-user/?pk=${pk}`,
+const postRegistration = (email, country_users, firstname, phone_numbert, lastname, account_numbert_wallet, gender_users, password, password_confirmation) => 
+  axios.post(`${url}saveRegistration`,
       JSON.stringify({
-        last_name: last_name,
-        first_name: first_name,
+        email: email,
+        country_users: country_users,
+        firstname: firstname,
+        phone_numbert: phone_numbert,
+        lastname: lastname,
+        account_numbert_wallet: account_numbert_wallet,
+        gender_users: gender_users,
+        password: password,
+        password_confirmation: password_confirmation
       }),
       config
-    )
-    .then((res) => res.data);
+    ).then((res) => res.data);
 
+const postLogin = (email, password) => 
+    axios.post(`${url}v1/savePin`,
+        JSON.stringify({
+          email: email,
+          password: password,
+        }),
+        config
+      ).then((res) => res.data);
+
+const postSavePin = (pin_account) => 
+      axios.post(`${url}saveRegistration`,
+          JSON.stringify({
+            pin_account: pin_account
+          }),
+          config
+        ).then((res) => res.data);
+
+const postProcessPeerToPeer = (code, beneficiaire, account, amount, pin, note) => 
+        axios.post(`${url}v1/processpeertopeer`,
+            JSON.stringify({
+              code: code,
+              beneficiaire: beneficiaire,
+              account: account,
+              amount: amount,
+              pin: pin,
+              note: note
+            }),
+            config
+          ).then((res) => res.data);
+
+const postSaveBeneficiaires = (name_beneficiaires, prenom_beneficaires, phone_numbert, relations_existant) => 
+          axios.post(`${url}v1/saveBeneficiaires`,
+              JSON.stringify({
+                name_beneficiaires: name_beneficiaires,
+                prenom_beneficaires: prenom_beneficaires,
+                phone_numbert: phone_numbert,
+                relations_existant: relations_existant,
+              }),
+              config
+            ).then((res) => res.data);
+
+const postAddAccountBeneficiares = (beneficiaire_id, name, wallet_type, account_number, account_type, phone_number, bank_type, bank_id, bank_number, currency_id) => 
+            axios.post(`${url}v1/addAccountBeneficiares`,
+                JSON.stringify({
+                  beneficiaire_id: beneficiaire_id,
+                  name: name,
+                  wallet_type: wallet_type,
+                  account_number: account_number,
+                  account_type: account_type,
+                  phone_number: phone_number,
+                  bank_type: bank_type,
+                  bank_id: bank_id,
+                  bank_number: bank_number,
+                  currency_id: currency_id
+                }),
+                config
+              ).then((res) => res.data);
+
+const postRemoveAccountBeneficiares = (account_id, beneficiaire_id) => 
+              axios.post(`${url}v1/removeAccountBeneficiares`,
+                  JSON.stringify({
+                    account_id: account_id,
+                    beneficiaire_id: beneficiaire_id,
+                  }),
+                  config
+                ).then((res) => res.data);
+
+const postSaveKontBank = (name_compte_connected, prenom_compte_connected, numero_compte_clients, compte_gourdes, bank_type, bank_id) => 
+                axios.post(`${url}v1/saveKontBank`,
+                    JSON.stringify({
+                      name_compte_connected: name_compte_connected,
+                      prenom_compte_connected: prenom_compte_connected,
+                      numero_compte_clients: numero_compte_clients,
+                      compte_gourdes: compte_gourdes,
+                      bank_type: bank_type,
+                      bank_id: bank_id,
+                    }),
+                    config
+                  ).then((res) => res.data);
+
+const postSaveKontWallet = (name, phone_number, wallet_type) => 
+                  axios.post(`${url}v1/saveKontWallet`,
+                      JSON.stringify({
+                        name: name,
+                        phone_number: phone_number,
+                        wallet_type: wallet_type,
+                      }),
+                      config
+                    ).then((res) => res.data);
+
+        
 export default {
-  postInfo,
-  getProfile,
+  getMytransactions,
+  getMyBeneficiaries,
+  getMyBankData,
+  getAccountInfo,
+  getAllbank,
+  getAllwallet,
+  getProfilUser,
+  getMyWallet,
+  postRegistration,
+  postLogin,
+  postSavePin,
+  postProcessPeerToPeer,
+  postSaveBeneficiaires,
+  postAddAccountBeneficiares,
+  postRemoveAccountBeneficiares,
+  postSaveKontBank,
+  postSaveKontWallet
 };

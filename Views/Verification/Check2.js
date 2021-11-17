@@ -30,7 +30,7 @@ import { Entypo } from 'react-native-vector-icons';
 import { Card } from 'react-native-paper';
 const {width, height} = Dimensions.get('window');
 
-const Login = ({ navigation }) => {
+const Check2 = ({ navigation }) => {
 
   return (
     <ImageBackground
@@ -69,7 +69,7 @@ const Login = ({ navigation }) => {
           </View>
           <View style={{alignItems: 'center', paddingHorizontal: 17}}>
               <View style={{padding: 7}}>
-                <TouchableOpacity activeOpacity={0.8} style={{width: width / 1.1, backgroundColor: '#FB9DB9', alignItems: 'center', justifyContent: 'center', borderRadius: 10, padding: 15}}>
+                <TouchableOpacity onPress={() => navigation.navigate('EmailSent')} activeOpacity={0.8} style={{width: width / 1.1, backgroundColor: '#FB9DB9', alignItems: 'center', justifyContent: 'center', borderRadius: 10, padding: 15}}>
                   <Text style={{
                     color: '#010629',
                     fontWeight: '700',
@@ -78,7 +78,7 @@ const Login = ({ navigation }) => {
                 </TouchableOpacity>
               </View>
               <View style={{padding: 7}}>
-                <TouchableOpacity activeOpacity={0.8} style={{width: width / 1.1, backgroundColor: '#FDDEE7', alignItems: 'center', justifyContent: 'center', borderRadius: 10, padding: 15}}>
+                <TouchableOpacity onPress={() => navigation.navigate('EmailSent')} activeOpacity={0.8} style={{width: width / 1.1, backgroundColor: '#FDDEE7', alignItems: 'center', justifyContent: 'center', borderRadius: 10, padding: 15}}>
                   <Text style={{
                     color: '#010629',
                     fontWeight: '700',
@@ -124,4 +124,4 @@ const styles = StyleSheet.create({
   }
 });
 
-export default Login;
+export default Check2;

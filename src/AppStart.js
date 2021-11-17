@@ -18,6 +18,8 @@ import AddCashCredit from '../screens/AddCash/AddCashCredit';
 import AddCashCredit2 from '../screens/AddCash/AddCashCredit2';
 import AddCashBank from '../screens/AddCash/AddCashBank';
 import AddBill from '../screens/AddBill/AddBill';
+import AddBill2 from '../screens/AddBill/AddBill2';
+import AddBill3 from '../screens/AddBill/AddBill3';
 import AlertModal from '../screens/AlertModal/AlertModal';
 import TransferFund from '../screens/Transfer/TransferFund';
 import ChooseRecipient from '../screens/Recipient/ChooseRecipient';
@@ -346,6 +348,16 @@ const AppStart = () => {
         <Stack.Screen
           name="AddBill"
           component={AddBill}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="AddBill2"
+          component={AddBill2}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="AddBill3"
+          component={AddBill3}
           options={{ headerShown: false }}
         />
         <Stack.Screen

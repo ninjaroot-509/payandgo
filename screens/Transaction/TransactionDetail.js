@@ -30,7 +30,7 @@ import { Entypo } from 'react-native-vector-icons';
 import { Card } from 'react-native-paper';
 const {width, height} = Dimensions.get('window');
 
-const Check = ({ navigation }) => {
+const TransactionDetail = ({ navigation }) => {
   return (
     <ImageBackground
       // source={require('../assets/logo.png')}//changement du background image
@@ -39,7 +39,7 @@ const Check = ({ navigation }) => {
         <View style={styles.header}>
         <View style={styles.headertitle}>
           <View style={{justifyContent: 'center'}}>
-            <TouchableOpacity style={{marginHorizontal: 5}}>
+            <TouchableOpacity onPress={() => navigation.navigate('DrawerNavigationRoutes')} style={{marginHorizontal: 5}}>
                 <AntDesign
                   name="left"
                   size={19}
@@ -173,4 +173,4 @@ const styles = StyleSheet.create({
   }
 });
 
-export default Check;
+export default TransactionDetail;

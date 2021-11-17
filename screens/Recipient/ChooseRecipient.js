@@ -30,7 +30,7 @@ import { Entypo } from 'react-native-vector-icons';
 import { Card } from 'react-native-paper';
 const {width, height} = Dimensions.get('window');
 
-const Check = ({ navigation }) => {
+const ChooseRecipient = ({ navigation }) => {
     const Person = [
         { id: 1, price: '200', date: '03/12/21' },
         { id: 2, price: '200', date: '03/12/21' },
@@ -88,7 +88,7 @@ const Check = ({ navigation }) => {
           </View>
           <View style={{alignItems: 'center', paddingVertical: 25, paddingHorizontal: 17}}>
               <View style={{padding: 7}}>
-                <TouchableOpacity activeOpacity={0.8} style={{width: width / 1.1, backgroundColor: '#FB9DB9', alignItems: 'center', justifyContent: 'center', borderRadius: 10, padding: 15}}>
+                <TouchableOpacity onPress={() => navigation.navigate('AlertModal')} activeOpacity={0.8} style={{width: width / 1.1, backgroundColor: '#FB9DB9', alignItems: 'center', justifyContent: 'center', borderRadius: 10, padding: 15}}>
                   <Text style={{
                     color: '#010629',
                     fontWeight: '700',
@@ -195,4 +195,4 @@ const styles = StyleSheet.create({
   }
 });
 
-export default Check;
+export default ChooseRecipient;

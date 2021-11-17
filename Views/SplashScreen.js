@@ -31,7 +31,7 @@ const SplashScreen = ({ navigation }) => {
             width: 120,
             height: 133, 
           }}
-          source={require('../assets/logo.png')}//changement du logo 
+          source={require('../assets/logo.png')}
         />
       </View>
     </View>

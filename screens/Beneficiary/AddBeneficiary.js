@@ -31,7 +31,7 @@ import { Card } from 'react-native-paper';
 import PhoneInput from 'react-native-phone-number-input';
 const {width, height} = Dimensions.get('window');
 
-const Check = ({ navigation }) => {
+const AddBeneficiary = ({ navigation }) => {
     const phoneInput = useRef(null);
 
   return (
@@ -129,7 +129,7 @@ const Check = ({ navigation }) => {
           </View>
           <View style={{alignItems: 'center', paddingVertical: 25, paddingHorizontal: 17}}>
               <View style={{padding: 7}}>
-                <TouchableOpacity activeOpacity={0.8} style={{width: width / 1.1, backgroundColor: '#FB9DB9', alignItems: 'center', justifyContent: 'center', borderRadius: 10, padding: 15}}>
+                <TouchableOpacity onPress={() => navigation.navigate('AddBeneficiary2')} activeOpacity={0.8} style={{width: width / 1.1, backgroundColor: '#FB9DB9', alignItems: 'center', justifyContent: 'center', borderRadius: 10, padding: 15}}>
                   <Text style={{
                     color: '#010629',
                     fontWeight: '700',
@@ -185,4 +185,4 @@ const styles = StyleSheet.create({
   }
 });
 
-export default Check;
+export default AddBeneficiary;

@@ -34,7 +34,7 @@ const OnStart = ({ navigation }) => {
 
   return (
     <ImageBackground
-      source={require('../../assets/logo.png')}//changement du background image
+      source={require('../../assets/bg1.png')}//changement du background image
       style={styles.backgroundImage}>
         <View style={styles.container}>
           <View style={{paddingVertical: 35, paddingHorizontal: 17}}>
@@ -57,7 +57,7 @@ const OnStart = ({ navigation }) => {
               }}>Pay&Go is fully regulated everywhere we operate. The security and availability of your money and information is our top priority.</Text>
               <View style={{ alignItems: 'center', paddingTop: 15}}>
                 <View style={{padding: 7}}>
-                  <TouchableOpacity onPress={() => navigation.replace('Signup')} activeOpacity={0.8} style={{width: width / 1.1, backgroundColor: '#FB9DB9', alignItems: 'center', justifyContent: 'center', borderRadius: 10, padding: 15}}>
+                  <TouchableOpacity onPress={() => navigation.navigate('Signup')} activeOpacity={0.8} style={{width: width / 1.1, backgroundColor: '#FB9DB9', alignItems: 'center', justifyContent: 'center', borderRadius: 10, padding: 15}}>
                     <Text style={{
                       color: '#010629',
                       fontWeight: 'bold',
@@ -66,7 +66,7 @@ const OnStart = ({ navigation }) => {
                   </TouchableOpacity>
                 </View>
                 <View style={{padding: 7}}>
-                  <TouchableOpacity onPress={() => navigation.replace('Auth')} activeOpacity={0.8} style={{width: width / 1.1, backgroundColor: '#FDDEE7', alignItems: 'center', justifyContent: 'center', borderRadius: 10, padding: 15}}>
+                  <TouchableOpacity onPress={() => navigation.navigate('Auth')} activeOpacity={0.8} style={{width: width / 1.1, backgroundColor: '#FDDEE7', alignItems: 'center', justifyContent: 'center', borderRadius: 10, padding: 15}}>
                     <Text style={{
                       color: '#010629',
                       fontWeight: 'bold',
@@ -86,7 +86,7 @@ const styles = StyleSheet.create({
   backgroundImage: {
     flex: 1,
     width: width,
-    height: height + height / 1.5,
+    height: height,
     resizeMode: 'contain',
     opacity: 1,
     backgroundColor: '#010629'

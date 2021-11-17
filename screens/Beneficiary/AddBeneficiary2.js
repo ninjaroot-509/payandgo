@@ -31,7 +31,7 @@ import { Card } from 'react-native-paper';
 import PhoneInput from 'react-native-phone-number-input';
 const {width, height} = Dimensions.get('window');
 
-const Check = ({ navigation }) => {
+const AddBeneficiary2 = ({ navigation }) => {
     const phoneInput = useRef(null);
     const Person = [
         { id: 1, price: '200', date: '03/12/21' },
@@ -71,7 +71,7 @@ const Check = ({ navigation }) => {
         <View style={styles.header}>
         <View style={styles.headertitle}>
           <View style={{justifyContent: 'center'}}>
-            <TouchableOpacity style={{marginHorizontal: 5}}>
+            <TouchableOpacity onPress={() => navigation.navigate('MethodPaiment')} style={{marginHorizontal: 5}}>
                 <AntDesign
                   name="left"
                   size={19}
@@ -175,4 +175,4 @@ const styles = StyleSheet.create({
   }
 });
 
-export default Check;
+export default AddBeneficiary2;

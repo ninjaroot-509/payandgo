@@ -31,7 +31,7 @@ import { Card } from 'react-native-paper';
 import Carousel from 'react-native-snap-carousel';
 const {width, height} = Dimensions.get('window');
 
-const HomeScreen = ({ navigation }) => {
+const Transaction = ({ navigation }) => {
   const SlideHome = [
     { id: 1, picture: 'https://i.pravatar.cc/309', title: 'lorem' },
     { id: 2, picture: 'https://i.pravatar.cc/306', title: 'Test' },
@@ -100,7 +100,7 @@ const HomeScreen = ({ navigation }) => {
                     keyExtractor={({ id }, index) => id}
                     renderItem={({ item }) => {
                       return (
-                        <TouchableOpacity  style={{ borderBottomWidth: 0.9, borderColor: '#707070', justifyContent: 'center' }}> 
+                        <TouchableOpacity onPress={() => navigation.navigate('TransactionDetail')} style={{ borderBottomWidth: 0.9, borderColor: '#707070', justifyContent: 'center' }}> 
                           <View
                             style={{
                               flexDirection: 'row',
@@ -176,4 +176,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default HomeScreen;
+export default Transaction;

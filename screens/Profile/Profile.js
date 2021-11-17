@@ -32,7 +32,7 @@ import { Card } from 'react-native-paper';
 import Carousel from 'react-native-snap-carousel';
 const {width, height} = Dimensions.get('window');
 
-const HomeScreen = ({ navigation }) => {
+const Profile = ({ navigation }) => {
   const SlideHome = [
     { id: 1, picture: 'https://i.pravatar.cc/309', title: 'lorem' },
     { id: 2, picture: 'https://i.pravatar.cc/306', title: 'Test' },
@@ -114,7 +114,7 @@ const HomeScreen = ({ navigation }) => {
                   }}>randomemail@gmail.com</Text>
                 </View>
                 <View style={{alignItems:'center', paddingVertical: 7}}>
-                  <TouchableOpacity style={{width: 130, height: 40, borderWidth: 1, borderRadius: 10, borderColor: '#FB9DB9', alignItems: 'center', justifyContent: 'center'}}>
+                  <TouchableOpacity onPress={() => navigation.navigate('ProfileUpdate')} style={{width: 130, height: 40, borderWidth: 1, borderRadius: 10, borderColor: '#FB9DB9', alignItems: 'center', justifyContent: 'center'}}>
                     <Text style={{
                     fontWeight: '700',
                     color: '#FB9DB9',
@@ -127,7 +127,7 @@ const HomeScreen = ({ navigation }) => {
           <View style={{justifyContent: 'center'}}>
               <View style={{alignItems: 'center', borderBottomWidth: 0.5, borderTopWidth: 0.5, borderColor: '#707070', paddingVertical: 18}}>
                   <View style={{padding: 8}}>
-                    <TouchableOpacity style={{width: width / 1.1, backgroundColor: '#171B3A', justifyContent: 'center', borderRadius: 12, padding: 15}}>
+                    <TouchableOpacity onPress={() => navigation.navigate('Beneficiary')} style={{width: width / 1.1, backgroundColor: '#171B3A', justifyContent: 'center', borderRadius: 12, padding: 15}}>
                         <View style={{flexDirection: 'row', padding: 5, justifyContent: 'space-between'}}>
                             <View style={{flexDirection: 'row'}}>
                                 <View style={{justifyContent: 'center'}}>
@@ -287,4 +287,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default HomeScreen;
+export default Profile;

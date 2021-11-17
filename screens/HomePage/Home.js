@@ -182,13 +182,13 @@ const HomeScreen = ({ navigation }) => {
               <View style={{ padding: 8 }}>
                 <View style={{ flexDirection: 'row', justifyContent: 'space-around'}}>
                   <View style={{ alignItems:'center' }}>
-                    <View style={{backgroundColor: '#313552', width: 70, height: 70, justifyContent: 'center', alignItems: 'center', borderRadius: 50}}>
+                    <TouchableOpacity onPress={() => navigation.navigate('AddCash')} style={{backgroundColor: '#313552', width: 70, height: 70, justifyContent: 'center', alignItems: 'center', borderRadius: 50}}>
                       <FontAwesome5
                         name="exchange-alt"
                         size={19}
                         style={{ color: '#FB9DB9' }}
                       />
-                    </View>
+                    </TouchableOpacity>
                     <View style={{alignItems: 'center', justifyContent: 'center', paddingVertical: 3}}>
                       <Text
                       style={{
@@ -200,13 +200,13 @@ const HomeScreen = ({ navigation }) => {
                     </View>
                   </View>
                   <View style={{ alignItems:'center' }}>
-                    <View style={{backgroundColor: '#313552', width: 70, height: 70, justifyContent: 'center', alignItems: 'center', borderRadius: 50}}>
+                    <TouchableOpacity style={{backgroundColor: '#313552', width: 70, height: 70, justifyContent: 'center', alignItems: 'center', borderRadius: 50}}>
                       <FontAwesome5
                         name="exchange-alt"
                         size={19}
                         style={{ color: '#FB9DB9' }}
                       />
-                    </View>
+                    </TouchableOpacity>
                     <View style={{alignItems: 'center', justifyContent: 'center', paddingVertical: 3}}>
                       <Text
                       style={{
@@ -218,13 +218,13 @@ const HomeScreen = ({ navigation }) => {
                     </View>
                   </View>
                   <View style={{ alignItems:'center' }}>
-                    <View style={{backgroundColor: '#313552', width: 70, height: 70, justifyContent: 'center', alignItems: 'center', borderRadius: 50}}>
+                    <TouchableOpacity style={{backgroundColor: '#313552', width: 70, height: 70, justifyContent: 'center', alignItems: 'center', borderRadius: 50}}>
                       <FontAwesome5
                         name="exchange-alt"
                         size={19}
                         style={{ color: '#FB9DB9' }}
                       />
-                    </View>
+                    </TouchableOpacity>
                     <View style={{alignItems: 'center', justifyContent: 'center', paddingVertical: 3}}>
                       <Text
                       style={{
@@ -236,13 +236,13 @@ const HomeScreen = ({ navigation }) => {
                     </View>
                   </View>
                   <View style={{ alignItems:'center' }}>
-                    <View style={{backgroundColor: '#313552', width: 70, height: 70, justifyContent: 'center', alignItems: 'center', borderRadius: 50}}>
+                    <TouchableOpacity style={{backgroundColor: '#313552', width: 70, height: 70, justifyContent: 'center', alignItems: 'center', borderRadius: 50}}>
                       <FontAwesome5
                         name="exchange-alt"
                         size={19}
                         style={{ color: '#FB9DB9' }}
                       />
-                    </View>
+                    </TouchableOpacity>
                     <View style={{alignItems: 'center', justifyContent: 'center', paddingVertical: 3}}>
                       <Text
                       style={{
@@ -256,13 +256,13 @@ const HomeScreen = ({ navigation }) => {
                 </View>
                 <View style={{ flexDirection: 'row', justifyContent: 'space-around', paddingVertical: 10}}>
                   <View style={{ alignItems:'center' }}>
-                    <View style={{backgroundColor: '#313552', width: 70, height: 70, justifyContent: 'center', alignItems: 'center', borderRadius: 50}}>
+                    <TouchableOpacity style={{backgroundColor: '#313552', width: 70, height: 70, justifyContent: 'center', alignItems: 'center', borderRadius: 50}}>
                       <FontAwesome5
                         name="exchange-alt"
                         size={19}
                         style={{ color: '#FB9DB9' }}
                       />
-                    </View>
+                    </TouchableOpacity>
                     <View style={{alignItems: 'center', justifyContent: 'center', paddingVertical: 3}}>
                       <Text
                       style={{
@@ -274,13 +274,13 @@ const HomeScreen = ({ navigation }) => {
                     </View>
                   </View>
                   <View style={{ alignItems:'center' }}>
-                    <View style={{backgroundColor: '#313552', width: 70, height: 70, justifyContent: 'center', alignItems: 'center', borderRadius: 50}}>
+                    <TouchableOpacity style={{backgroundColor: '#313552', width: 70, height: 70, justifyContent: 'center', alignItems: 'center', borderRadius: 50}}>
                       <FontAwesome5
                         name="exchange-alt"
                         size={19}
                         style={{ color: '#FB9DB9' }}
                       />
-                    </View>
+                    </TouchableOpacity>
                     <View style={{alignItems: 'center', justifyContent: 'center', paddingVertical: 3}}>
                       <Text
                       style={{
@@ -292,13 +292,13 @@ const HomeScreen = ({ navigation }) => {
                     </View>
                   </View>
                   <View style={{ alignItems:'center' }}>
-                    <View style={{backgroundColor: '#313552', width: 70, height: 70, justifyContent: 'center', alignItems: 'center', borderRadius: 50}}>
+                    <TouchableOpacity style={{backgroundColor: '#313552', width: 70, height: 70, justifyContent: 'center', alignItems: 'center', borderRadius: 50}}>
                       <FontAwesome5
                         name="exchange-alt"
                         size={19}
                         style={{ color: '#FB9DB9' }}
                       />
-                    </View>
+                    </TouchableOpacity>
                     <View style={{alignItems: 'center', justifyContent: 'center', paddingVertical: 3}}>
                       <Text
                       style={{
@@ -310,13 +310,13 @@ const HomeScreen = ({ navigation }) => {
                     </View>
                   </View>
                   <View style={{ alignItems:'center' }}>
-                    <View style={{backgroundColor: '#313552', width: 70, height: 70, justifyContent: 'center', alignItems: 'center', borderRadius: 50}}>
+                    <TouchableOpacity style={{backgroundColor: '#313552', width: 70, height: 70, justifyContent: 'center', alignItems: 'center', borderRadius: 50}}>
                       <FontAwesome5
                         name="exchange-alt"
                         size={19}
                         style={{ color: '#FB9DB9' }}
                       />
-                    </View>
+                    </TouchableOpacity>
                     <View style={{alignItems: 'center', justifyContent: 'center', paddingVertical: 3}}>
                       <Text
                       style={{

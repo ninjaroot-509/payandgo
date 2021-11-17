@@ -94,7 +94,7 @@ const AddBill2 = ({ navigation }) => {
           </View>
           <View style={{alignItems: 'center', paddingVertical: 25, paddingHorizontal: 17}}>
               <View style={{padding: 7}}>
-                <TouchableOpacity activeOpacity={0.8} style={{width: width / 1.1, backgroundColor: '#FB9DB9', alignItems: 'center', justifyContent: 'center', borderRadius: 10, padding: 15}}>
+                <TouchableOpacity onPress={() => navigation.navigate('AddBill3')} activeOpacity={0.8} style={{width: width / 1.1, backgroundColor: '#FB9DB9', alignItems: 'center', justifyContent: 'center', borderRadius: 10, padding: 15}}>
                   <Text style={{
                     color: '#010629',
                     fontWeight: '700',

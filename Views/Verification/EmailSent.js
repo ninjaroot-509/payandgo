@@ -30,7 +30,7 @@ import { Entypo } from 'react-native-vector-icons';
 import { Card } from 'react-native-paper';
 const {width, height} = Dimensions.get('window');
 
-const Login = ({ navigation }) => {
+const EmailSent = ({ navigation }) => {
 
   return (
     <ImageBackground
@@ -55,7 +55,7 @@ const Login = ({ navigation }) => {
                     }}>We have sent to your email address, the instructions to recover your password</Text>
             </View>
             <View style={{padding: 12, alignItems: 'center'}}>
-                <TouchableOpacity activeOpacity={0.8} style={{width: width / 1.1, backgroundColor: '#FB9DB9', alignItems: 'center', justifyContent: 'center', borderRadius: 10, padding: 15}}>
+                <TouchableOpacity onPress={() => navigation.navigate('CreatePin')} activeOpacity={0.8} style={{width: width / 1.1, backgroundColor: '#FB9DB9', alignItems: 'center', justifyContent: 'center', borderRadius: 10, padding: 15}}>
                   <Text style={{
                     color: '#010629',
                     fontWeight: '700',
@@ -115,4 +115,4 @@ const styles = StyleSheet.create({
   }
 });
 
-export default Login;
+export default EmailSent;

@@ -31,7 +31,7 @@ import { Card } from 'react-native-paper';
 import Modal from 'react-native-modal';
 const {width, height} = Dimensions.get('window');
 
-const Check = ({ navigation }) => {
+const AlertModal = ({ navigation }) => {
     const [alertModal, setAlertModal] = useState(true);
 
   return (
@@ -83,6 +83,7 @@ const Check = ({ navigation }) => {
                 style={{
                 }}>
                 <TouchableOpacity
+                onPress={() => navigation.navigate('ChangePin')}
                     style={{
                     margin: 5,
                     backgroundColor: '#FB9DB9',
@@ -192,4 +193,4 @@ const styles = StyleSheet.create({
   }
 });
 
-export default Check;
+export default AlertModal;

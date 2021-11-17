@@ -32,7 +32,7 @@ import { Card } from 'react-native-paper';
 import PhoneInput from 'react-native-phone-number-input';
 const {width, height} = Dimensions.get('window');
 
-const HomeScreen = ({ navigation }) => {
+const ProfileUpdate = ({ navigation }) => {
     const phoneInput = useRef(null);
 
   return (
@@ -40,7 +40,7 @@ const HomeScreen = ({ navigation }) => {
       <View style={styles.header}>
         <View style={styles.headertitle}>
           <View style={{justifyContent: 'center'}}>
-            <TouchableOpacity>
+            <TouchableOpacity onPress={() => navigation.navigate('DrawerNavigationRoutes')}>
                 <AntDesign
                   name="left"
                   size={19}
@@ -186,4 +186,4 @@ const styles = StyleSheet.create({
   }
 });
 
-export default HomeScreen;
+export default ProfileUpdate;

@@ -79,7 +79,7 @@ const Beneficiary = ({ navigation }) => {
             </View>
             <View style={{paddingVertical: 50}}>
                 <View style={{alignItems: 'center', padding: 8}}>
-                    <TouchableOpacity style={{width: width / 1.9, backgroundColor: '#FB9DB9', justifyContent: 'center', borderRadius: 12, padding: 10}}>
+                    <TouchableOpacity onPress={() => navigation.navigate('AddBeneficiary')} style={{width: width / 1.9, backgroundColor: '#FB9DB9', justifyContent: 'center', borderRadius: 12, padding: 10}}>
                         <View style={{flexDirection: 'row', padding: 5, justifyContent: 'space-between'}}>
                             <View style={{}}>
                                 <Text style={{

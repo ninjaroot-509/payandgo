@@ -88,7 +88,7 @@ const Login = ({ navigation }) => {
                   </View>
               </View>
               <View style={{padding: 7}}>
-                <TouchableOpacity activeOpacity={0.8} style={{width: width / 1.1, backgroundColor: '#FB9DB9', alignItems: 'center', justifyContent: 'center', borderRadius: 10, padding: 15}}>
+                <TouchableOpacity onPress={() => navigation.navigate('Check')} activeOpacity={0.8} style={{width: width / 1.1, backgroundColor: '#FB9DB9', alignItems: 'center', justifyContent: 'center', borderRadius: 10, padding: 15}}>
                   <Text style={{
                     color: '#010629',
                     fontWeight: '700',
@@ -96,7 +96,7 @@ const Login = ({ navigation }) => {
                   }}>Sign In</Text>
                 </TouchableOpacity>
               </View>
-              <TouchableOpacity onPress={() => navigation.replace('Signup')} style={{flexDirection: 'row'}}>
+              <TouchableOpacity onPress={() => navigation.navigate('Signup')} style={{flexDirection: 'row'}}>
                 <Text style={{
                   fontWeight: '500',
                   color: '#ffffff',

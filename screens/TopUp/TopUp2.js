@@ -88,7 +88,7 @@ const FirstRoute = () => (
   </View>
 );
 
-const SecondRoute = () => (
+const SecondRoute = ({navigation}) => (
     <View style={{ flex: 1 }}>
         <View style={{paddingHorizontal: 17}}>
             <View style={{paddingVertical: 15}}>
@@ -101,7 +101,7 @@ const SecondRoute = () => (
                     }}>Please choose a plan to continue</Text>
                   </View>
                 <View style={{alignItems: 'center', padding: 8}}>
-                    <TouchableOpacity style={{width: width / 1.1, borderWidth: 1, borderColor: '#B09DFB', justifyContent: 'center', borderRadius: 12}}>
+                    <TouchableOpacity onPress={() => navigation.navigate('TopUp3')} style={{width: width / 1.1, borderWidth: 1, borderColor: '#B09DFB', justifyContent: 'center', borderRadius: 12}}>
                         <View style={{borderBottomWidth: 1, borderColor: '#B09DFB', padding: 15}}>
                             <Text style={{
                                     color: '#ffffff',
@@ -178,7 +178,7 @@ const renderScene = SceneMap({
   second: SecondRoute,
 });
 
-export default function TabViewExample() {
+export default function TopUp2({navigation}) {
   const layout = useWindowDimensions();
 
   const [index, setIndex] = React.useState(0);
@@ -190,7 +190,7 @@ export default function TabViewExample() {
   return (
       <View style={styles.container}>
           <View style={{justifyContent: 'center', padding: 12,}}>
-            <TouchableOpacity style={{marginHorizontal: 5}}>
+            <TouchableOpacity onPress={() => navigation.navigate('TopUp3')} style={{marginHorizontal: 5}}>
                 <AntDesign
                   name="left"
                   size={19}
@@ -214,6 +214,7 @@ export default function TabViewExample() {
                 renderScene={renderScene}
                 onIndexChange={setIndex}
                 initialLayout={{ width: layout.width }}
+                navigation={navigation}
             />
       </View>
   );

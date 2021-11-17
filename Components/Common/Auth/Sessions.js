@@ -28,7 +28,6 @@ export const getToken = async () => {
   try {
     token = (await AsyncStorage.getItem('token')) || null;
   } catch (error) {
-    // Error retrieving data
     console.log(error.message);
   }
   return token;

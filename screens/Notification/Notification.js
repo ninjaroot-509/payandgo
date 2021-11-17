@@ -2,7 +2,6 @@ import React, { useRef } from "react";
 import { View, TouchableOpacity, Text, StyleSheet, Dimensions, FlatList, Image } from "react-native";
 import { Ionicons } from 'react-native-vector-icons';
 import { AntDesign } from 'react-native-vector-icons';
-import {LocaleConfig} from 'react-native-calendars';
 import Constants from 'expo-constants';
 import { ScrollView } from 'react-native-gesture-handler';
 const {width, height} = Dimensions.get('window');

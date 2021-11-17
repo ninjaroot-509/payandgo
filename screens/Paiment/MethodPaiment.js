@@ -30,7 +30,7 @@ import { Entypo } from 'react-native-vector-icons';
 import { Card } from 'react-native-paper';
 const {width, height} = Dimensions.get('window');
 
-const Login = ({ navigation }) => {
+const MethodPaiment = ({ navigation }) => {
 
   return (
     <ImageBackground
@@ -101,7 +101,7 @@ const Login = ({ navigation }) => {
                     </View>
             </View>
             <View style={{alignItems: 'center', paddingTop: 150}}>
-                <TouchableOpacity activeOpacity={0.8} style={{width: width / 1.1, backgroundColor: '#FB9DB9', borderRadius: 10, padding: 15}}>
+                <TouchableOpacity onPress={() => navigation.navigate('MethodPaiment2')} activeOpacity={0.8} style={{width: width / 1.1, backgroundColor: '#FB9DB9', borderRadius: 10, padding: 15}}>
                   <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
                       <View>
                         <Text style={{
@@ -163,4 +163,4 @@ const styles = StyleSheet.create({
   }
 });
 
-export default Login;
+export default MethodPaiment;
