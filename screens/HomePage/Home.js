@@ -15,7 +15,8 @@ import {
   AsyncImage,
   Text,
   SearchBar,
-  ImageBackground
+  ImageBackground,
+  Platform
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { useScrollToTop } from '@react-navigation/native';
@@ -26,22 +27,18 @@ import Constants from 'expo-constants';
 import { FontAwesome5 } from 'react-native-vector-icons';
 import { Ionicons } from 'react-native-vector-icons';
 import { Entypo } from 'react-native-vector-icons';
+import { Fontisto } from 'react-native-vector-icons';
+import { Menu, MenuItem, MenuDivider } from 'react-native-material-menu';
 // or any pure javascript modules available in npm
 import { Card } from 'react-native-paper';
 import Carousel from 'react-native-snap-carousel';
+import useUsers from '../../src/state/user/hooks/useUsers';
+import useTransaction from '../../src/state/transaction/hooks/useTransaction';
+import useAccountInfo from '../../src/state/accountInfo/hooks/useAccountInfo';
+import Section from '../Transaction/Section'
 const {width, height} = Dimensions.get('window');
 
 const HomeScreen = ({ navigation }) => {
-  const SlideHome = [
-    { id: 1, picture: 'https://i.pravatar.cc/309', title: 'lorem' },
-    { id: 2, picture: 'https://i.pravatar.cc/306', title: 'Test' },
-    { id: 3, picture: 'https://i.pravatar.cc/303', title: 'lorem' },
-    { id: 4, picture: 'https://i.pravatar.cc/304', title: 'lorem' },
-    { id: 5, picture: 'https://i.pravatar.cc/305', title: 'lorem' },
-    { id: 6, picture: 'https://i.pravatar.cc/306', title: 'lorem' },
-    { id: 7, picture: 'https://i.pravatar.cc/307', title: 'lorem' },
-    { id: 8, picture: 'https://i.pravatar.cc/308', title: 'lorem' },
-  ];
 
   const Activity = [
     { id: 1, price: '200', date: '03/12/21' },
@@ -57,6 +54,82 @@ const HomeScreen = ({ navigation }) => {
   const itemWidth = (width - 15) / 2;
   const carouselRef = useRef(null);
 
+  const [user, isLoading, setUsers] = useUsers();
+
+  useEffect(() => {
+    if (!user.details || user.details.length === 0) {
+      setUsers();
+    }
+  }, [user?.details]);
+
+  const [transaction, isLoadingT, setTransaction] = useTransaction();
+
+  useEffect(() => {
+    if (!transaction.list || transaction.list.length === 0) {
+      setTransaction();
+    }
+  }, [transaction?.list]);
+
+  const [accountInfo, isLoadingA, setAccountInfo] = useAccountInfo();
+
+  useEffect(() => {
+    if (!accountInfo.details || accountInfo.details.length === 0) {
+      setAccountInfo();
+    }
+    console.log(accountInfo?.details)
+  }, [accountInfo?.details]);
+
+  const CardSlide = [
+    { 
+      id: 1, 
+      account_numbert: accountInfo?.details?.data?.account_numbert, 
+      balance: accountInfo?.details?.data?.balance, 
+      balance_bonus: accountInfo?.details?.data?.balance_bonus, 
+      money_hold: accountInfo?.details?.data?.money_hold, 
+      points_collected: accountInfo?.details?.data?.points_collected,
+      balance_credit: accountInfo?.details?.data?.balance_credit,
+      balance_card_int: accountInfo?.details?.data?.balance_card_int,
+    },
+    { 
+      id: 2, 
+      account_numbert: accountInfo?.details?.data?.account_numbert, 
+      balance: accountInfo?.details?.data?.balance, 
+      balance_bonus: accountInfo?.details?.data?.balance_bonus, 
+      money_hold: accountInfo?.details?.data?.money_hold, 
+      points_collected: accountInfo?.details?.data?.points_collected,
+      balance_credit: accountInfo?.details?.data?.balance_credit,
+      balance_card_int: accountInfo?.details?.data?.balance_card_int,
+    },
+  ];
+
+
+  const [visible, setVisible] = useState(false);
+
+  const hideMenu = () => setVisible(false);
+
+  const showMenu = () => setVisible(true);
+
+  var SI_SYMBOL = ["", "k", "M", "G", "T", "P", "E"];
+
+  const abbreviateNumber = (number) => {
+
+      // what tier? (determines SI symbol)
+      var tier = Math.log10(Math.abs(number)) / 3 | 0;
+
+      // if zero, we don't need a suffix
+      if(tier == 0) return number;
+
+      // get suffix and determine scale
+      var suffix = SI_SYMBOL[tier];
+      var scale = Math.pow(10, tier * 3);
+
+      // scale the number
+      var scaled = number / scale;
+
+      // format number and add suffix
+      return scaled.toFixed(1) + suffix;
+  }
+
   return (
     <View style={styles.container}>
       <View style={styles.header}>
@@ -71,17 +144,27 @@ const HomeScreen = ({ navigation }) => {
                     fontWeight: '700',
                     color: '#ffffff',
                     fontSize: 24,
-                  }}>Username</Text>
+                  }}>{user?.details?.firstname}</Text>
           </View>
           <View style={{justifyContent: 'center'}}>
             <View style={{flexDirection: 'row', justifyContent: 'center'}}>
-              <TouchableOpacity style={{marginHorizontal: 5}}>
-                <FontAwesome5
-                  name="exchange-alt"
-                  size={19}
-                  style={{ color: '#ffffff' }}
-                />
-              </TouchableOpacity>
+              <Menu
+              style={{backgroundColor: '#171B3A', borderRadius: 10}}
+                visible={visible}
+                anchor={
+                  <TouchableOpacity onPress={showMenu} style={{marginHorizontal: 5}}>
+                    <FontAwesome5
+                      name="exchange-alt"
+                      size={19}
+                      style={{ color: '#ffffff' }}
+                    />
+                  </TouchableOpacity>}
+                onRequestClose={hideMenu}
+              >
+                <MenuItem textStyle={{color: '#ffffff'}} onPress={hideMenu}>HTG</MenuItem>
+                <MenuDivider />
+                <MenuItem textStyle={{color: '#cacaca'}} disabled>US</MenuItem>
+              </Menu>
               <TouchableOpacity style={{marginHorizontal: 5}}
               onPress={() => navigation.navigate('Notification')}>
                 <Ionicons
@@ -101,7 +184,7 @@ const HomeScreen = ({ navigation }) => {
               // layoutCardOffset={`8`} 
               // autoplay
               // delay={2000}
-              data={SlideHome}
+              data={CardSlide}
               keyExtractor={({ id }, index) => id}
               ref={carouselRef}
               sliderWidth={width}
@@ -128,7 +211,7 @@ const HomeScreen = ({ navigation }) => {
                                 fontSize: 16,
                                 textAlign: 'left',
                               }}>
-                              Your Balance
+                              {item.id === 1? 'Your Balance' : ''}
                             </Text>
                             <Text
                               style={{
@@ -137,7 +220,7 @@ const HomeScreen = ({ navigation }) => {
                                 fontSize: 32,
                                 textAlign: 'left',
                               }}>
-                              US$ 00.00
+                              {item.id === 1? 'US$ ' + abbreviateNumber(item.balance) : ''}
                             </Text>
                           </View>
                         <View style={{justifyContent: 'center', padding: 13}}>
@@ -148,7 +231,7 @@ const HomeScreen = ({ navigation }) => {
                               fontSize: 14,
                               textAlign: 'left',
                             }}>
-                            Account type
+                            {item.id === 1? 'Account type' : ''}
                           </Text>
                           <Text
                             style={{
@@ -157,7 +240,7 @@ const HomeScreen = ({ navigation }) => {
                               fontSize: 20,
                               textAlign: 'left',
                             }}>
-                            123 4567 8901
+                            {item.id === 1? item.account_numbert : ''}
                           </Text>
                         </View>
                       </View>
@@ -183,9 +266,9 @@ const HomeScreen = ({ navigation }) => {
                 <View style={{ flexDirection: 'row', justifyContent: 'space-around'}}>
                   <View style={{ alignItems:'center' }}>
                     <TouchableOpacity onPress={() => navigation.navigate('AddCash')} style={{backgroundColor: '#313552', width: 70, height: 70, justifyContent: 'center', alignItems: 'center', borderRadius: 50}}>
-                      <FontAwesome5
-                        name="exchange-alt"
-                        size={19}
+                      <MaterialCommunityIcons
+                        name="arrow-collapse-down"
+                        size={25}
                         style={{ color: '#FB9DB9' }}
                       />
                     </TouchableOpacity>
@@ -201,9 +284,9 @@ const HomeScreen = ({ navigation }) => {
                   </View>
                   <View style={{ alignItems:'center' }}>
                     <TouchableOpacity style={{backgroundColor: '#313552', width: 70, height: 70, justifyContent: 'center', alignItems: 'center', borderRadius: 50}}>
-                      <FontAwesome5
-                        name="exchange-alt"
-                        size={19}
+                      <MaterialCommunityIcons
+                        name="arrow-collapse-up"
+                        size={25}
                         style={{ color: '#FB9DB9' }}
                       />
                     </TouchableOpacity>
@@ -214,14 +297,14 @@ const HomeScreen = ({ navigation }) => {
                         color: '#ffffff',
                         fontSize: 14,
                         textAlign: 'left',
-                      }}>Add Cash</Text>
+                      }}>P2P</Text>
                     </View>
                   </View>
                   <View style={{ alignItems:'center' }}>
                     <TouchableOpacity style={{backgroundColor: '#313552', width: 70, height: 70, justifyContent: 'center', alignItems: 'center', borderRadius: 50}}>
                       <FontAwesome5
-                        name="exchange-alt"
-                        size={19}
+                        name="money-bill-wave"
+                        size={22}
                         style={{ color: '#FB9DB9' }}
                       />
                     </TouchableOpacity>
@@ -232,14 +315,14 @@ const HomeScreen = ({ navigation }) => {
                         color: '#ffffff',
                         fontSize: 14,
                         textAlign: 'left',
-                      }}>Add Cash</Text>
+                      }}>Pay Bills</Text>
                     </View>
                   </View>
                   <View style={{ alignItems:'center' }}>
                     <TouchableOpacity style={{backgroundColor: '#313552', width: 70, height: 70, justifyContent: 'center', alignItems: 'center', borderRadius: 50}}>
-                      <FontAwesome5
-                        name="exchange-alt"
-                        size={19}
+                      <Fontisto
+                        name="ticket"
+                        size={25}
                         style={{ color: '#FB9DB9' }}
                       />
                     </TouchableOpacity>
@@ -250,16 +333,16 @@ const HomeScreen = ({ navigation }) => {
                         color: '#ffffff',
                         fontSize: 14,
                         textAlign: 'left',
-                      }}>Add Cash</Text>
+                      }}>Tickets</Text>
                     </View>
                   </View>
                 </View>
                 <View style={{ flexDirection: 'row', justifyContent: 'space-around', paddingVertical: 10}}>
                   <View style={{ alignItems:'center' }}>
                     <TouchableOpacity style={{backgroundColor: '#313552', width: 70, height: 70, justifyContent: 'center', alignItems: 'center', borderRadius: 50}}>
-                      <FontAwesome5
-                        name="exchange-alt"
-                        size={19}
+                      <Fontisto
+                        name="arrow-expand"
+                        size={22}
                         style={{ color: '#FB9DB9' }}
                       />
                     </TouchableOpacity>
@@ -270,14 +353,14 @@ const HomeScreen = ({ navigation }) => {
                         color: '#ffffff',
                         fontSize: 14,
                         textAlign: 'left',
-                      }}>Add Cash</Text>
+                      }}>Top Up</Text>
                     </View>
                   </View>
                   <View style={{ alignItems:'center' }}>
                     <TouchableOpacity style={{backgroundColor: '#313552', width: 70, height: 70, justifyContent: 'center', alignItems: 'center', borderRadius: 50}}>
-                      <FontAwesome5
-                        name="exchange-alt"
-                        size={19}
+                      <MaterialCommunityIcons
+                        name="cash-multiple"
+                        size={27}
                         style={{ color: '#FB9DB9' }}
                       />
                     </TouchableOpacity>
@@ -288,14 +371,14 @@ const HomeScreen = ({ navigation }) => {
                         color: '#ffffff',
                         fontSize: 14,
                         textAlign: 'left',
-                      }}>Add Cash</Text>
+                      }}>Cash-Out</Text>
                     </View>
                   </View>
                   <View style={{ alignItems:'center' }}>
                     <TouchableOpacity style={{backgroundColor: '#313552', width: 70, height: 70, justifyContent: 'center', alignItems: 'center', borderRadius: 50}}>
-                      <FontAwesome5
-                        name="exchange-alt"
-                        size={19}
+                      <MaterialCommunityIcons
+                        name="cash-refund"
+                        size={27}
                         style={{ color: '#FB9DB9' }}
                       />
                     </TouchableOpacity>
@@ -306,14 +389,14 @@ const HomeScreen = ({ navigation }) => {
                         color: '#ffffff',
                         fontSize: 14,
                         textAlign: 'left',
-                      }}>Add Cash</Text>
+                      }}>Cash Request</Text>
                     </View>
                   </View>
                   <View style={{ alignItems:'center' }}>
                     <TouchableOpacity style={{backgroundColor: '#313552', width: 70, height: 70, justifyContent: 'center', alignItems: 'center', borderRadius: 50}}>
-                      <FontAwesome5
-                        name="exchange-alt"
-                        size={19}
+                      <MaterialCommunityIcons
+                        name="dresser"
+                        size={25}
                         style={{ color: '#FB9DB9' }}
                       />
                     </TouchableOpacity>
@@ -324,7 +407,7 @@ const HomeScreen = ({ navigation }) => {
                         color: '#ffffff',
                         fontSize: 14,
                         textAlign: 'left',
-                      }}>Add Cash</Text>
+                      }}>Manage wallet</Text>
                     </View>
                   </View>
                 </View>
@@ -346,59 +429,12 @@ const HomeScreen = ({ navigation }) => {
                 <FlatList
                   style={{paddingHorizontal: 14}}
                     horizontal={false}
-                    data={Activity}
+                    data={transaction?.list?.data.slice(0,5)}
                     showsHorizontalScrollIndicator={false}
                     keyExtractor={({ id }, index) => id}
                     renderItem={({ item }) => {
                       return (
-                        <TouchableOpacity  style={{ borderBottomWidth: 0.9, borderColor: '#707070', justifyContent: 'center' }}> 
-                          <View
-                            style={{
-                              flexDirection: 'row',
-                              justifyContent: 'space-between',
-                              paddingVertical: 10
-                            }}>
-                              <View>
-                                <Text
-                                  style={{
-                                    fontWeight: '500',
-                                    color: '#A1A3B0',
-                                    fontSize: 14,
-                                    textAlign: 'left',
-                                  }}>
-                                  Transfer
-                                </Text>
-                                <Text
-                                  style={{
-                                    fontWeight: '700',
-                                    color: '#ffffff',
-                                    fontSize: 16,
-                                    textAlign: 'left',
-                                  }}>
-                                  5/21/2021
-                                </Text>
-                              </View>
-                              <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
-                                <View style={{width: width / 2, justifyContent: 'center', alignItems: 'center'}}>
-                                  <Text
-                                    style={{
-                                      fontWeight: '700',
-                                      color: '#6BF1B9',
-                                      fontSize: 16,
-                                      textAlign: 'left',
-                                    }}>
-                                    +US$ 25.00
-                                  </Text>
-                                </View>
-                                <View style={{justifyContent: 'center'}}>
-                                  <AntDesign name="right"
-                                    size={19}
-                                    style={{ color: '#FB9DB9' }}
-                                  />
-                                </View>
-                              </View>
-                          </View>
-                        </TouchableOpacity>
+                        <Section onPress={() => navigation.navigate('TransactionDetail')} transac={item}/>
                       );
                     }}
                 />
@@ -412,13 +448,12 @@ const HomeScreen = ({ navigation }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 0,
-    backgroundColor: '#010629'
+    backgroundColor: '#010629',
+    paddingTop: Platform.OS === "ios" ? 0 : Constants.statusBarHeight,
   },
   header: {
     justifyContent: 'center',
-    paddingTop: 40,
-    paddingBottom: 20
+    paddingVertical: 12
   },
   headertitle: {
     flexDirection: 'row',

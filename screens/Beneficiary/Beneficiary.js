@@ -28,77 +28,29 @@ import { Ionicons } from 'react-native-vector-icons';
 import { Entypo } from 'react-native-vector-icons';
 // or any pure javascript modules available in npm
 import { Card } from 'react-native-paper';
+import AddBeneficiary2 from './AddBeneficiary2'
+import AddBeneficiary1 from './AddBeneficiary1'
+import useBeneficiaries from '../../src/state/beneficiary/hooks/useBeneficiaries';
 const {width, height} = Dimensions.get('window');
 
 const Beneficiary = ({ navigation }) => {
+  const [beneficiary, isLoading, setBeneficiary] = useBeneficiaries();
 
-  return (
-    <ImageBackground
-    //   source={require('../../assets/logo.png')}//changement du background image
-      style={styles.backgroundImage}>
-        <View style={styles.container}>
-        <View style={styles.header}>
-        <View style={styles.headertitle}>
-          <View style={{justifyContent: 'center'}}>
-            <TouchableOpacity style={{marginHorizontal: 5}}>
-                <AntDesign
-                  name="left"
-                  size={19}
-                  style={{ color: '#ffffff' }}
-                />
-              </TouchableOpacity>
-          </View>
-          <View style={{justifyContent: 'center'}}>
-                <Text style={{
-                        fontWeight: '700',
-                        color: '#ffffff',
-                        fontSize: 20,
-                        textAlign: 'left'
-                    }}>Beneficiaries</Text>
-                  </View>
-          <View style={{width: 20, height: 20}}></View>
-          </View>
-        </View>
-          <View style={{paddingHorizontal: 17, paddingTop: 50}}>
-            <View style={{paddingVertical: 5, alignItems: 'center'}}>
-                <View style={{padding: 10}}>
-                    <Image style={{
-                        width: 205,
-                        height: 170,
-                    }} 
-                    source={require('../../assets/benefice.png')}/>
-                </View>
-                  <View style={{paddingVertical: 5, alignItems: 'center'}}>
-                    <Text style={{
-                        fontWeight: '500',
-                        color: '#ffffff',
-                        fontSize: 16,
-                        textAlign: 'center'
-                    }}>It looks like you don't have any beneficiaries at the moment, add some and come back.</Text>
-                  </View>
-            </View>
-            <View style={{paddingVertical: 50}}>
-                <View style={{alignItems: 'center', padding: 8}}>
-                    <TouchableOpacity onPress={() => navigation.navigate('AddBeneficiary')} style={{width: width / 1.9, backgroundColor: '#FB9DB9', justifyContent: 'center', borderRadius: 12, padding: 10}}>
-                        <View style={{flexDirection: 'row', padding: 5, justifyContent: 'space-between'}}>
-                            <View style={{}}>
-                                <Text style={{
-                                    color: '#010629',
-                                    fontWeight: '700',
-                                    fontSize: 16,
-                                }}>Add a beneficiary</Text>
-                            </View>
-                            <View style={{justifyContent: 'center'}}>
-                                <AntDesign name="plus" size={18} style={{ color: '#010629' }} />
-                            </View>
-                        </View>
-                        </TouchableOpacity>
-                    </View>
-            </View>
-          </View>
-        </View>
-      </ImageBackground>
-  );
+  useEffect(() => {
+    if (!beneficiary.list || beneficiary.list.length === 0) {
+      setBeneficiary();
+    }
+  }, [beneficiary?.list]);
+
+  if (beneficiary?.list !== 0) {
+    return (
+      <AddBeneficiary2 beneficiaryList={beneficiary?.list?.data} />
+    );
+  } else {
+    return (
+      <AddBeneficiary1 />
+    );
+  }
 };
 
 const styles = StyleSheet.create({

@@ -29,33 +29,19 @@ import { Entypo } from 'react-native-vector-icons';
 // or any pure javascript modules available in npm
 import { Card } from 'react-native-paper';
 import Carousel from 'react-native-snap-carousel';
+import Section from './Section'
+import useTransaction from '../../src/state/transaction/hooks/useTransaction';
 const {width, height} = Dimensions.get('window');
 
 const Transaction = ({ navigation }) => {
-  const SlideHome = [
-    { id: 1, picture: 'https://i.pravatar.cc/309', title: 'lorem' },
-    { id: 2, picture: 'https://i.pravatar.cc/306', title: 'Test' },
-    { id: 3, picture: 'https://i.pravatar.cc/303', title: 'lorem' },
-    { id: 4, picture: 'https://i.pravatar.cc/304', title: 'lorem' },
-    { id: 5, picture: 'https://i.pravatar.cc/305', title: 'lorem' },
-    { id: 6, picture: 'https://i.pravatar.cc/306', title: 'lorem' },
-    { id: 7, picture: 'https://i.pravatar.cc/307', title: 'lorem' },
-    { id: 8, picture: 'https://i.pravatar.cc/308', title: 'lorem' },
-  ];
 
-  const Activity = [
-    { id: 1, price: '200', date: '03/12/21' },
-    { id: 2, price: '200', date: '03/12/21' },
-    { id: 3, price: '200', date: '03/12/21' },
-    { id: 4, price: '200', date: '03/12/21' },
-    { id: 5, price: '200', date: '03/12/21' },
-    { id: 6, price: '200', date: '03/12/21' },
-    { id: 7, price: '200', date: '03/12/21' },
-    { id: 8, price: '200', date: '03/12/21' },
-  ];
+  const [transaction, isLoading, setTransaction] = useTransaction();
 
-  const itemWidth = (width - 15) / 2;
-  const carouselRef = useRef(null);
+  useEffect(() => {
+    if (!transaction.list || transaction.list.length === 0) {
+      setTransaction();
+    }
+  }, [transaction?.list]);
 
   return (
     <View style={styles.container}>
@@ -95,59 +81,12 @@ const Transaction = ({ navigation }) => {
                 <FlatList
                   style={{paddingHorizontal: 14}}
                     horizontal={false}
-                    data={Activity}
+                    data={transaction?.list?.data}
                     showsHorizontalScrollIndicator={false}
                     keyExtractor={({ id }, index) => id}
                     renderItem={({ item }) => {
                       return (
-                        <TouchableOpacity onPress={() => navigation.navigate('TransactionDetail')} style={{ borderBottomWidth: 0.9, borderColor: '#707070', justifyContent: 'center' }}> 
-                          <View
-                            style={{
-                              flexDirection: 'row',
-                              justifyContent: 'space-between',
-                              paddingVertical: 10
-                            }}>
-                              <View>
-                                <Text
-                                  style={{
-                                    fontWeight: '500',
-                                    color: '#A1A3B0',
-                                    fontSize: 14,
-                                    textAlign: 'left',
-                                  }}>
-                                  Deposit
-                                </Text>
-                                <Text
-                                  style={{
-                                    fontWeight: '700',
-                                    color: '#ffffff',
-                                    fontSize: 16,
-                                    textAlign: 'left',
-                                  }}>
-                                  5/21/2021
-                                </Text>
-                              </View>
-                              <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
-                                <View style={{width: width / 2, justifyContent: 'center', alignItems: 'center'}}>
-                                  <Text
-                                    style={{
-                                      fontWeight: '700',
-                                      color: '#6BF1B9',
-                                      fontSize: 16,
-                                      textAlign: 'left',
-                                    }}>
-                                    +US$ 25.00
-                                  </Text>
-                                </View>
-                                <View style={{justifyContent: 'center'}}>
-                                  <AntDesign name="right"
-                                    size={19}
-                                    style={{ color: '#FB9DB9' }}
-                                  />
-                                </View>
-                              </View>
-                          </View>
-                        </TouchableOpacity>
+                        <Section onPress={() => navigation.navigate('TransactionDetail')} transac={item}/>
                       );
                     }}
                 />

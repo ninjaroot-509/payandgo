@@ -6,22 +6,44 @@ import {
 
 const url = 'https://mypayandgo.com/api/';
 const config = { headers: { 'Content-Type': 'application/json' } };
+  // const token = getToken()
+
+  // if (token) config.headers['Authorization'] = `Bearer ${token}`
 
 //parti GET
 const getMyWallet = () =>
   axios.get(`${url}v1/myWallet`, config).then((res) => res.data);
 
-const getMytransactions = () =>
-  axios.get(`${url}v1/mytransactions`, config).then((res) => res.data);
+const getMytransactions = (token) => axios.get(`${url}v1/mytransactions`, 
+  {
+    headers: {
+        'authorization': `Bearer ${token}`,
+        'Accept' : 'application/json',
+        'Content-Type': 'application/json'
+    }
+  }).then((res) => res.data);
 
-const getMyBeneficiaries = () =>
-  axios.get(`${url}v1/myBeneficiaries`, config).then((res) => res.data);
+const getMyBeneficiaries = (token) => axios.get(`${url}v1/myBeneficiaries`,
+{
+  headers: {
+      'authorization': `Bearer ${token}`,
+      'Accept' : 'application/json',
+      'Content-Type': 'application/json'
+  }
+}).then((res) => res.data);
 
 const getMyBankData = () =>
   axios.get(`${url}v1/myBankData`, config).then((res) => res.data);
 
-const getAccountInfo = () =>
-  axios.get(`${url}v1/accountInfo`, config).then((res) => res.data);
+const getAccountInfo = (token) =>
+  axios.get(`${url}v1/accountInfo`, 
+  {
+    headers: {
+        'authorization': `Bearer ${token}`,
+        'Accept' : 'application/json',
+        'Content-Type': 'application/json'
+    }
+  }).then((res) => res.data);
 
 const getAllbank = () =>
   axios.get(`${url}v1/allbank`, config).then((res) => res.data);

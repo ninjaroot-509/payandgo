@@ -28,17 +28,12 @@ import { Ionicons } from 'react-native-vector-icons';
 import { Entypo } from 'react-native-vector-icons';
 // or any pure javascript modules available in npm
 import { Card } from 'react-native-paper';
-import PhoneInput from 'react-native-phone-number-input';
+import Modal from 'react-native-modal';
 const {width, height} = Dimensions.get('window');
 
-const AddBeneficiary2 = ({ navigation }) => {
-    const phoneInput = useRef(null);
-    const Person = [
-        { id: 1, price: '200', date: '03/12/21' },
-        { id: 2, price: '200', date: '03/12/21' },
-        { id: 3, price: '200', date: '03/12/21' },
-        { id: 4, price: '200', date: '03/12/21' },
-      ];
+const AddBeneficiary2 = ({ navigation, beneficiaryList }) => {
+  const [beneficiaryModal, setBeneficiaryModal] = useState(false);
+  const [beneficiary, setBeneficiary] = useState('');
 
       const footer = () => {
         return (
@@ -63,11 +58,132 @@ const AddBeneficiary2 = ({ navigation }) => {
         );
       };
 
+      const handleChoose = (item) => {
+        setBeneficiary(item)
+        setTimeout(() => {
+          setBeneficiaryModal(true)
+        }, 100);
+      }
+
   return (
     <ImageBackground
       // source={require('../assets/logo.png')}//changement du background image
       style={styles.backgroundImage}>
         <View style={styles.container}>
+        <Modal
+          isVisible={beneficiaryModal}
+          onRequestClose={() => {
+            setBeneficiaryModal(false);
+          }}
+          onBackButtonPress={() => {
+            setBeneficiaryModal(false);
+          }}>
+          <View
+            style={{
+              backgroundColor: '#313552',
+              height: height / 1.4,
+              borderRadius: 15,
+            }}>
+            <View style={{ paddingVertical: 20 }}>
+              <View style={{flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 15}}>
+                <TouchableOpacity onPress={()=> setBeneficiaryModal(false)} style={{justifyContent: 'center'}}>
+                  <AntDesign
+                    name="close"
+                    size={19}
+                    style={{ color: '#ffffff' }}
+                  />
+                </TouchableOpacity>
+                <TouchableOpacity style={{justifyContent: 'center'}}>
+                  <Text style={{
+                        fontWeight: '700',
+                        color: '#FB9DB9',
+                        fontSize: 16,
+                    }}>Add account</Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+            <View style={{paddingVertical: 8, alignItems: 'center'}}>
+                <View style={{width: 75, height: 75, backgroundColor: '#313552', borderRadius: 50, elevation: 4}}>
+                  <Image style={{
+                      width: 75,
+                      height: 75,
+                      borderRadius: 50
+                  }} 
+                  source={require('../../assets/logo.png')}/>
+                </View>
+            </View>
+            <View style={{paddingVertical: 20}}>
+              <View style={{borderTopWidth: 0.4, justifyContent: 'center', borderColor: '#cacaca'}}>
+                <View style={{justifyContent: 'center', paddingHorizontal: 20, paddingVertical: 15}}>
+                  <Text style={{
+                          fontWeight: '500',
+                          color: '#A1A3B0',
+                          fontSize: 14,
+                      }}>Full name</Text>
+                  <Text style={{
+                          fontWeight: '700',
+                          color: '#ffffff',
+                          fontSize: 16,
+                      }}>{beneficiary?.prenom_beneficaires}</Text>
+                </View>
+              </View>
+              <View style={{borderTopWidth: 0.4, justifyContent: 'center', borderColor: '#cacaca'}}>
+                <View style={{justifyContent: 'center', paddingHorizontal: 20, paddingVertical: 15}}>
+                  <Text style={{
+                          fontWeight: '500',
+                          color: '#A1A3B0',
+                          fontSize: 14,
+                      }}>Email</Text>
+                  <Text style={{
+                          fontWeight: '700',
+                          color: '#ffffff',
+                          fontSize: 16,
+                      }}>{beneficiary?.email_beneficiaires}</Text>
+                </View>
+              </View>
+              <View style={{borderTopWidth: 0.4, justifyContent: 'center', borderColor: '#cacaca'}}>
+                <View style={{justifyContent: 'center', paddingHorizontal: 20, paddingVertical: 15}}>
+                  <Text style={{
+                          fontWeight: '500',
+                          color: '#A1A3B0',
+                          fontSize: 14,
+                      }}>Phone number</Text>
+                  <Text style={{
+                          fontWeight: '700',
+                          color: '#ffffff',
+                          fontSize: 16,
+                      }}>{beneficiary?.phone_numbert}</Text>
+                </View>
+              </View>
+              <View style={{borderTopWidth: 0.4, justifyContent: 'center', borderColor: '#cacaca'}}>
+                <View style={{justifyContent: 'center', paddingHorizontal: 20, paddingVertical: 15}}>
+                  <Text style={{
+                          fontWeight: '500',
+                          color: '#A1A3B0',
+                          fontSize: 14,
+                      }}>Relationship</Text>
+                  <Text style={{
+                          fontWeight: '700',
+                          color: '#ffffff',
+                          fontSize: 16,
+                      }}>{beneficiary?.relations_existant}</Text>
+                </View>
+              </View>
+              <View style={{}}>
+              <View style={{flexDirection: 'row', justifyContent: 'space-between', padding: 15}}>
+                <View style={{width: 20, height: 20}}/>
+              <TouchableOpacity style={{justifyContent: 'center'}}>
+                  <Text style={{
+                        fontWeight: '700',
+                        color: '#FB9DB9',
+                        fontSize: 16,
+                    }}>delete</Text>
+                </TouchableOpacity>
+              </View>
+              </View>
+            </View>
+          </View>
+        </Modal>
         <View style={styles.header}>
         <View style={styles.headertitle}>
           <View style={{justifyContent: 'center'}}>
@@ -95,16 +211,21 @@ const AddBeneficiary2 = ({ navigation }) => {
                 <FlatList
                     horizontal={false}
                     numColumns={2}
-                    data={Person}
+                    data={beneficiaryList}
                     showsHorizontalScrollIndicator={false}
                     keyExtractor={({ id }, index) => id}
                     renderItem={({ item }) => {
                     return (
                         <View style={{padding: 5}}>
-                            <View style={{width: width / 2.2, height: 170, backgroundColor: '#171B3A', borderRadius: 20, alignItems: 'center', justifyContent: 'center'}}>
+                            <TouchableOpacity onPress={()=> handleChoose(item)} style={{width: width / 2.2, height: 170, backgroundColor: '#171B3A', borderRadius: 20, alignItems: 'center', justifyContent: 'center'}}>
                                 <View style={{paddingVertical: 8}}>
-                                    <View style={{width: 65, height: 65, backgroundColor: '#313552', borderRadius: 50}}>
-
+                                    <View style={{width: 75, height: 75, backgroundColor: '#313552', borderRadius: 50, elevation: 4}}>
+                                      <Image style={{
+                                          width: 75,
+                                          height: 75,
+                                          borderRadius: 50
+                                      }} 
+                                      source={require('../../assets/logo.png')}/>
                                     </View>
                                 </View>
                                 <View style={{alignItems: 'center', paddingVertical: 8}}>
@@ -112,14 +233,14 @@ const AddBeneficiary2 = ({ navigation }) => {
                                         color: '#ffffff',
                                         fontWeight: '700',
                                         fontSize: 14,
-                                    }}>Beneficiary Name</Text>
+                                    }}>{item?.prenom_beneficaires}</Text>
                                     <Text style={{
                                         color: '#ffffff',
                                         fontWeight: '500',
                                         fontSize: 14,
-                                    }}>Randomemail@......</Text>
+                                    }}>{item?.relations_existant}</Text>
                                 </View>
-                            </View>
+                            </TouchableOpacity>
                         </View>
                     );
                 }}

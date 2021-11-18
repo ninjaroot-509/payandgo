@@ -15,7 +15,8 @@ import {
   AsyncImage,
   Text,
   SearchBar,
-  ImageBackground
+  ImageBackground,
+  Alert
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { useScrollToTop } from '@react-navigation/native';
@@ -27,9 +28,13 @@ import { FontAwesome5 } from 'react-native-vector-icons';
 import { Ionicons } from 'react-native-vector-icons';
 import { Entypo } from 'react-native-vector-icons';
 import { Feather } from 'react-native-vector-icons';
+import { Fontisto } from 'react-native-vector-icons';
 // or any pure javascript modules available in npm
 import { Card } from 'react-native-paper';
 import Carousel from 'react-native-snap-carousel';
+import { removeUserSession } from '../../Components/Common/Auth/Sessions';
+import useUsers from '../../src/state/user/hooks/useUsers';
+import { Menu, MenuItem, MenuDivider } from 'react-native-material-menu';
 const {width, height} = Dimensions.get('window');
 
 const Profile = ({ navigation }) => {
@@ -58,6 +63,20 @@ const Profile = ({ navigation }) => {
   const itemWidth = (width - 15) / 2;
   const carouselRef = useRef(null);
 
+  const [user, isLoading, setUsers] = useUsers();
+
+  useEffect(() => {
+    if (!user.details || user.details.length === 0) {
+      setUsers();
+    }
+  }, [user?.details]);
+
+  const [visible, setVisible] = useState(false);
+
+  const hideMenu = () => setVisible(false);
+
+  const showMenu = () => setVisible(true);
+
   return (
     <View style={styles.container}>
       <View style={styles.header}>
@@ -71,13 +90,23 @@ const Profile = ({ navigation }) => {
           </View>
           <View style={{justifyContent: 'center'}}>
             <View style={{flexDirection: 'row', justifyContent: 'center'}}>
-              <TouchableOpacity style={{marginHorizontal: 5}}>
-                <FontAwesome5
-                  name="exchange-alt"
-                  size={19}
-                  style={{ color: '#ffffff' }}
-                />
-              </TouchableOpacity>
+            <Menu
+              style={{backgroundColor: '#171B3A', borderRadius: 10}}
+                visible={visible}
+                anchor={
+                  <TouchableOpacity onPress={showMenu} style={{marginHorizontal: 5}}>
+                    <FontAwesome5
+                      name="exchange-alt"
+                      size={19}
+                      style={{ color: '#ffffff' }}
+                    />
+                  </TouchableOpacity>}
+                onRequestClose={hideMenu}
+              >
+                <MenuItem textStyle={{color: '#ffffff'}} onPress={hideMenu}>HTG</MenuItem>
+                <MenuDivider />
+                <MenuItem textStyle={{color: '#cacaca'}} disabled>US</MenuItem>
+              </Menu>
               <TouchableOpacity style={{marginHorizontal: 5}}
               onPress={() => navigation.navigate('Notification')}>
                 <Ionicons
@@ -106,12 +135,12 @@ const Profile = ({ navigation }) => {
                     fontWeight: '700',
                     color: '#ffffff',
                     fontSize: 20,
-                  }}>RandomUsername</Text>
+                  }}>{user?.details?.firstname} {user?.details?.lastname}</Text>
                   <Text style={{
                     fontWeight: '500',
                     color: '#A1A3B0',
                     fontSize: 16,
-                  }}>randomemail@gmail.com</Text>
+                  }}>{user?.details?.email}</Text>
                 </View>
                 <View style={{alignItems:'center', paddingVertical: 7}}>
                   <TouchableOpacity onPress={() => navigation.navigate('ProfileUpdate')} style={{width: 130, height: 40, borderWidth: 1, borderRadius: 10, borderColor: '#FB9DB9', alignItems: 'center', justifyContent: 'center'}}>
@@ -152,14 +181,18 @@ const Profile = ({ navigation }) => {
                         <View style={{flexDirection: 'row', padding: 5, justifyContent: 'space-between'}}>
                             <View style={{flexDirection: 'row'}}>
                                 <View style={{justifyContent: 'center'}}>
-                                    <Feather name="users" size={20} style={{ color: '#B09DFB' }} />
+                                    <MaterialCommunityIcons
+                                      name="cash-refund"
+                                      size={20}
+                                      style={{ color: '#B09DFB' }}
+                                    />
                                 </View>
                                 <View style={{justifyContent: 'center', paddingHorizontal: 10}}>
                                     <Text style={{
                                         color: '#ffffff',
                                         fontWeight: '700',
                                         fontSize: 16,
-                                    }}>Beneficiary List</Text>
+                                    }}>Cash requests</Text>
                                 </View>
                             </View>
                             <View style={{justifyContent: 'center'}}>
@@ -173,14 +206,14 @@ const Profile = ({ navigation }) => {
                         <View style={{flexDirection: 'row', padding: 5, justifyContent: 'space-between'}}>
                             <View style={{flexDirection: 'row'}}>
                                 <View style={{justifyContent: 'center'}}>
-                                    <Feather name="users" size={20} style={{ color: '#B09DFB' }} />
+                                    <MaterialCommunityIcons name="security" size={20} style={{ color: '#B09DFB' }} />
                                 </View>
                                 <View style={{justifyContent: 'center', paddingHorizontal: 10}}>
                                     <Text style={{
                                         color: '#ffffff',
                                         fontWeight: '700',
                                         fontSize: 16,
-                                    }}>Beneficiary List</Text>
+                                    }}>Change your PIN</Text>
                                 </View>
                             </View>
                             <View style={{justifyContent: 'center'}}>
@@ -194,14 +227,14 @@ const Profile = ({ navigation }) => {
                         <View style={{flexDirection: 'row', padding: 5, justifyContent: 'space-between'}}>
                             <View style={{flexDirection: 'row'}}>
                                 <View style={{justifyContent: 'center'}}>
-                                    <Feather name="users" size={20} style={{ color: '#B09DFB' }} />
+                                    <MaterialCommunityIcons name="account-cog" size={20} style={{ color: '#B09DFB' }} />
                                 </View>
                                 <View style={{justifyContent: 'center', paddingHorizontal: 10}}>
                                     <Text style={{
                                         color: '#ffffff',
                                         fontWeight: '700',
                                         fontSize: 16,
-                                    }}>Beneficiary List</Text>
+                                    }}>Change your password</Text>
                                 </View>
                             </View>
                             <View style={{justifyContent: 'center'}}>
@@ -215,14 +248,14 @@ const Profile = ({ navigation }) => {
                         <View style={{flexDirection: 'row', padding: 5, justifyContent: 'space-between'}}>
                             <View style={{flexDirection: 'row'}}>
                                 <View style={{justifyContent: 'center'}}>
-                                    <Feather name="users" size={20} style={{ color: '#B09DFB' }} />
+                                    <Fontisto name="world" size={20} style={{ color: '#B09DFB' }} />
                                 </View>
                                 <View style={{justifyContent: 'center', paddingHorizontal: 10}}>
                                     <Text style={{
                                         color: '#ffffff',
                                         fontWeight: '700',
                                         fontSize: 16,
-                                    }}>Beneficiary List</Text>
+                                    }}>Language</Text>
                                 </View>
                             </View>
                             <View style={{justifyContent: 'center'}}>
@@ -236,14 +269,14 @@ const Profile = ({ navigation }) => {
                         <View style={{flexDirection: 'row', padding: 5, justifyContent: 'space-between'}}>
                             <View style={{flexDirection: 'row'}}>
                                 <View style={{justifyContent: 'center'}}>
-                                    <Feather name="users" size={20} style={{ color: '#B09DFB' }} />
+                                    <MaterialCommunityIcons name="chat-alert" size={20} style={{ color: '#B09DFB' }} />
                                 </View>
                                 <View style={{justifyContent: 'center', paddingHorizontal: 10}}>
                                     <Text style={{
                                         color: '#ffffff',
                                         fontWeight: '700',
                                         fontSize: 16,
-                                    }}>Beneficiary List</Text>
+                                    }}>Help Center</Text>
                                 </View>
                             </View>
                             <View style={{justifyContent: 'center'}}>
@@ -255,7 +288,31 @@ const Profile = ({ navigation }) => {
               </View>
           </View>
           <View style={{paddingVertical: 18, alignItems: 'center'}}>
-            <TouchableOpacity style={{width: width / 1.1, borderWidth: 1, borderColor: '#F16B6B', borderRadius: 10, alignItems: 'center', justifyContent: 'center', padding: 15}}>
+            <TouchableOpacity 
+             onPress={() => {
+              Alert.alert(
+                  'Se Déconnecter',
+                  'Es-tu sûr? De vouloir se déconnecter?',
+                  [
+                    {
+                      text: 'Annuler',
+                      onPress: () => {
+                        return null;
+                      },
+                    },
+                    {
+                      text: 'Confirmer',
+                      onPress: () => {
+                        removeUserSession();
+                        navigation.replace('SplashScreen');
+                      },
+                    },
+                  ],
+                  {cancelable: false},
+                );
+              
+            }}
+            style={{width: width / 1.1, borderWidth: 1, borderColor: '#F16B6B', borderRadius: 10, alignItems: 'center', justifyContent: 'center', padding: 15}}>
                   <Text style={{
                       color: '#F16B6B',
                       fontWeight: '700',

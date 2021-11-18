@@ -28,9 +28,38 @@ import { Ionicons } from 'react-native-vector-icons';
 import { Entypo } from 'react-native-vector-icons';
 // or any pure javascript modules available in npm
 import { Card } from 'react-native-paper';
+import { setUserSession } from '../../Components/Common/Auth/Sessions';
+import axios from 'axios'
 const {width, height} = Dimensions.get('window');
 
 const Login = ({ navigation }) => {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [load, setLoad] = useState(false);
+
+  const handleLoginSubmit = () => {
+    if (email != '' && password != '') {
+      if (load === false) {
+        setLoad(true);
+        const config = { headers: { 'Content-Type': 'application/json' } };
+        const body = JSON.stringify({ email: email, password: password });
+        axios
+          .post('https://mypayandgo.com/api/postLogin/', body, config)
+          .then((res) => {
+            setUserSession(res.data.access_token, res.data.userData).then((res) => {
+              navigation.replace('SplashScreen');
+            }); // LOGIN OK redirect
+            setLoad(false);
+          })
+          .catch((err) => {
+            alert(err);
+            setLoad(false);
+          });
+      }
+    } else {
+      alert('vous devez remplir tout les champs!');
+    }
+  };
 
   return (
     <ImageBackground
@@ -49,8 +78,9 @@ const Login = ({ navigation }) => {
               <TextInput
                   placeholder={'Phone number or email'}
                   placeholderTextColor={'white'}
-                  secureTextEntry={true}
                   style={styles.input}
+                  onChangeText={(email) => setEmail(email)}
+                  value={email}
                   returnKeyType="next"
                 />
             </View>
@@ -60,6 +90,8 @@ const Login = ({ navigation }) => {
                   placeholderTextColor={'white'}
                   secureTextEntry={true}
                   style={styles.input}
+                  onChangeText={(password) => setPassword(password)}
+                  value={password}
                   returnKeyType="next"
                 />
             </View>
@@ -88,13 +120,23 @@ const Login = ({ navigation }) => {
                   </View>
               </View>
               <View style={{padding: 7}}>
-                <TouchableOpacity onPress={() => navigation.navigate('Check')} activeOpacity={0.8} style={{width: width / 1.1, backgroundColor: '#FB9DB9', alignItems: 'center', justifyContent: 'center', borderRadius: 10, padding: 15}}>
+              {load === false ?
+                <TouchableOpacity onPress={handleLoginSubmit} activeOpacity={0.8} style={{width: width / 1.1, backgroundColor: '#FB9DB9', alignItems: 'center', justifyContent: 'center', borderRadius: 10, padding: 15}}>
                   <Text style={{
                     color: '#010629',
                     fontWeight: '700',
                     fontSize: 14,
                   }}>Sign In</Text>
                 </TouchableOpacity>
+                :
+                <TouchableOpacity activeOpacity={0.8} style={{width: width / 1.1, backgroundColor: '#cacaca', alignItems: 'center', justifyContent: 'center', borderRadius: 10, padding: 15}}>
+                  <Text style={{
+                    color: '#010629',
+                    fontWeight: '700',
+                    fontSize: 14,
+                  }}>Sign In</Text>
+                </TouchableOpacity>
+              }
               </View>
               <TouchableOpacity onPress={() => navigation.navigate('Signup')} style={{flexDirection: 'row'}}>
                 <Text style={{
@@ -132,6 +174,7 @@ const styles = StyleSheet.create({
     height: 50,
     padding: 12,
     borderRadius: 7,
+    color: '#ffffff',
     backgroundColor: '#313552',
     alignItems: 'center',
     justifyContent: 'center',
