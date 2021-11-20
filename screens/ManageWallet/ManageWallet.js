@@ -29,30 +29,71 @@ import { Entypo } from 'react-native-vector-icons';
 // or any pure javascript modules available in npm
 import { Card } from 'react-native-paper';
 import Carousel from 'react-native-snap-carousel';
+import useAccountInfo from '../../src/state/accountInfo/hooks/useAccountInfo';
 const {width, height} = Dimensions.get('window');
 
 const ManageWallet = ({ navigation }) => {
-  const SlideHome = [
-    { id: 1, picture: 'https://i.pravatar.cc/309', title: 'lorem' },
-    { id: 2, picture: 'https://i.pravatar.cc/306', title: 'Test' },
-    { id: 3, picture: 'https://i.pravatar.cc/303', title: 'lorem' },
-    { id: 4, picture: 'https://i.pravatar.cc/304', title: 'lorem' },
-    { id: 5, picture: 'https://i.pravatar.cc/305', title: 'lorem' },
-    { id: 6, picture: 'https://i.pravatar.cc/306', title: 'lorem' },
-    { id: 7, picture: 'https://i.pravatar.cc/307', title: 'lorem' },
-    { id: 8, picture: 'https://i.pravatar.cc/308', title: 'lorem' },
-  ];
+  const [accountInfo, isLoadingA, setAccountInfo] = useAccountInfo();
 
-  const Activity = [
-    { id: 1, price: '200', date: '03/12/21' },
-    { id: 2, price: '200', date: '03/12/21' },
-    { id: 3, price: '200', date: '03/12/21' },
-    { id: 4, price: '200', date: '03/12/21' },
-    { id: 5, price: '200', date: '03/12/21' },
-    { id: 6, price: '200', date: '03/12/21' },
-    { id: 7, price: '200', date: '03/12/21' },
-    { id: 8, price: '200', date: '03/12/21' },
-  ];
+  useEffect(() => {
+    if (!accountInfo.details || accountInfo.details.length === 0) {
+      setAccountInfo();
+    }
+  }, [accountInfo?.details]);
+
+  const CardSlide = [
+    { 
+      id: 1, 
+      account_numbert: accountInfo?.details?.data?.account_numbert, 
+      balance: accountInfo?.details?.data?.balance, 
+      balance_bonus: accountInfo?.details?.data?.balance_bonus, 
+      money_hold: accountInfo?.details?.data?.money_hold, 
+      points_collected: accountInfo?.details?.data?.points_collected,
+      balance_credit: accountInfo?.details?.data?.balance_credit,
+      balance_card_int: accountInfo?.details?.data?.balance_card_int,
+    },
+    { 
+      id: 2, 
+      account_numbert: accountInfo?.details?.data?.account_numbert, 
+      balance: accountInfo?.details?.data?.balance, 
+      balance_bonus: accountInfo?.details?.data?.balance_bonus, 
+      money_hold: accountInfo?.details?.data?.money_hold, 
+      points_collected: accountInfo?.details?.data?.points_collected,
+      balance_credit: accountInfo?.details?.data?.balance_credit,
+      balance_card_int: accountInfo?.details?.data?.balance_card_int,
+    },
+    { 
+      id: 3, 
+      account_numbert: accountInfo?.details?.data?.account_numbert, 
+      balance: accountInfo?.details?.data?.balance, 
+      balance_bonus: accountInfo?.details?.data?.balance_bonus, 
+      money_hold: accountInfo?.details?.data?.money_hold, 
+      points_collected: accountInfo?.details?.data?.points_collected,
+      balance_credit: accountInfo?.details?.data?.balance_credit,
+      balance_card_int: accountInfo?.details?.data?.balance_card_int,
+    },
+  ]
+
+  let SI_SYMBOL = ["", "k", "M", "G", "T", "P", "E"];
+
+  const abbreviateNumber = (number) => {
+
+      // what tier? (determines SI symbol)
+      let tier = Math.log10(Math.abs(number)) / 3 | 0;
+
+      // if zero, we don't need a suffix
+      if(tier == 0) return number;
+
+      // get suffix and determine scale
+      let suffix = SI_SYMBOL[tier];
+      let scale = Math.pow(10, tier * 3);
+
+      // scale the number
+      let scaled = number / scale;
+
+      // format number and add suffix
+      return scaled.toFixed(1) + suffix;
+  }
 
   const itemWidth = (width - 15) / 2;
   const carouselRef = useRef(null);
@@ -87,7 +128,7 @@ const ManageWallet = ({ navigation }) => {
               // layoutCardOffset={`8`} 
               // autoplay
               // delay={2000}
-              data={SlideHome}
+              data={CardSlide}
               keyExtractor={({ id }, index) => id}
               ref={carouselRef}
               sliderWidth={width}
@@ -114,7 +155,7 @@ const ManageWallet = ({ navigation }) => {
                                 fontSize: 16,
                                 textAlign: 'left',
                               }}>
-                              Your Balance
+                              {item.id === 1? 'Your Balance' : item.id === 2? 'Your Balance card' : item.id === 3? 'Your Money Hold': ''}
                             </Text>
                             <Text
                               style={{
@@ -123,7 +164,7 @@ const ManageWallet = ({ navigation }) => {
                                 fontSize: 32,
                                 textAlign: 'left',
                               }}>
-                              US$ 00.00
+                              {item.id === 1? 'US$ ' + abbreviateNumber(item.balance) : item.id === 2? 'US$ ' + abbreviateNumber(item.balance_credit) : item.id === 3? 'US$ ' + abbreviateNumber(item.money_hold): ''}
                             </Text>
                           </View>
                         <View style={{justifyContent: 'center', padding: 13}}>
@@ -134,7 +175,7 @@ const ManageWallet = ({ navigation }) => {
                               fontSize: 14,
                               textAlign: 'left',
                             }}>
-                            Account type
+                            {item.id === 1? 'Account type' : item.id === 2? 'Account number' : item.id === 3? 'Account number' : ''}
                           </Text>
                           <Text
                             style={{
@@ -143,7 +184,7 @@ const ManageWallet = ({ navigation }) => {
                               fontSize: 20,
                               textAlign: 'left',
                             }}>
-                            123 4567 8901
+                            {item.id === 1? item.account_numbert : item.id === 2? item.account_numbert : item.id === 3? item.account_numbert : ''}
                           </Text>
                         </View>
                       </View>
@@ -183,10 +224,10 @@ const ManageWallet = ({ navigation }) => {
                             style={{
                                 fontWeight: '700',
                                 color: '#ffffff',
-                                fontSize: 20,
+                                fontSize: 19,
                                 textAlign: 'left',
                             }}>
-                            5
+                            {accountInfo?.details?.data?.fist_deposit}
                             </Text>
                       </View>
                     </View>
@@ -207,10 +248,10 @@ const ManageWallet = ({ navigation }) => {
                             style={{
                                 fontWeight: '700',
                                 color: '#ffffff',
-                                fontSize: 20,
+                                fontSize: 19,
                                 textAlign: 'left',
                             }}>
-                            10
+                            None
                             </Text>
                         </View>
                     </View>
@@ -235,10 +276,10 @@ const ManageWallet = ({ navigation }) => {
                             style={{
                                 fontWeight: '700',
                                 color: '#ffffff',
-                                fontSize: 20,
+                                fontSize: 19,
                                 textAlign: 'left',
                             }}>
-                            US$ 200.00
+                            US$ {accountInfo?.details?.data?.money_hold}
                             </Text>
                       </View>
                     </View>
@@ -259,7 +300,7 @@ const ManageWallet = ({ navigation }) => {
                             style={{
                                 fontWeight: '700',
                                 color: '#ffffff',
-                                fontSize: 20,
+                                fontSize: 19,
                                 textAlign: 'left',
                             }}>
                             US$ 500.00
@@ -287,10 +328,10 @@ const ManageWallet = ({ navigation }) => {
                             style={{
                                 fontWeight: '700',
                                 color: '#ffffff',
-                                fontSize: 20,
+                                fontSize: 19,
                                 textAlign: 'left',
                             }}>
-                            US$ 300.00
+                            US$ {accountInfo?.details?.data?.balance}
                             </Text>
                       </View>
                     </View>
@@ -311,7 +352,7 @@ const ManageWallet = ({ navigation }) => {
                             style={{
                                 fontWeight: '700',
                                 color: '#ffffff',
-                                fontSize: 20,
+                                fontSize: 19,
                                 textAlign: 'left',
                             }}>
                             US$ 50.00
@@ -339,10 +380,10 @@ const ManageWallet = ({ navigation }) => {
                             style={{
                                 fontWeight: '700',
                                 color: '#ffffff',
-                                fontSize: 20,
+                                fontSize: 19,
                                 textAlign: 'left',
                             }}>
-                            US$ 20.00
+                            US$ None
                             </Text>
                       </View>
                     </View>
@@ -363,10 +404,10 @@ const ManageWallet = ({ navigation }) => {
                             style={{
                                 fontWeight: '700',
                                 color: '#ffffff',
-                                fontSize: 20,
+                                fontSize: 19,
                                 textAlign: 'left',
                             }}>
-                            3
+                            {accountInfo?.details?.data?.points_collected}
                             </Text>
                         </View>
                     </View>

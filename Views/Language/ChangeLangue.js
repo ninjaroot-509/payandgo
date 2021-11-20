@@ -1,24 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
-  SafeAreaView,
   View,
-  StatusBar,
   StyleSheet,
-  ActivityIndicator,
-  Animated,
   Dimensions,
-  FlatList,
-  TouchableWithoutFeedback,
   TouchableOpacity,
-  Image,
-  TextInput,
-  AsyncImage,
   Text,
-  SearchBar,
-  ImageBackground
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
-import { useScrollToTop } from '@react-navigation/native';
 import { FontAwesome } from 'react-native-vector-icons';
 import { MaterialCommunityIcons } from 'react-native-vector-icons';
 import { AntDesign } from 'react-native-vector-icons';
@@ -26,21 +14,28 @@ import Constants from 'expo-constants';
 import { FontAwesome5 } from 'react-native-vector-icons';
 import { Ionicons } from 'react-native-vector-icons';
 import { Entypo } from 'react-native-vector-icons';
-// or any pure javascript modules available in npm
-import { Card } from 'react-native-paper';
+import '../../i18n';
+import {useTranslation} from 'react-i18next';
 const {width, height} = Dimensions.get('window');
 
 const ChangeLangue = ({ navigation }) => {
+  const {t, i18n} = useTranslation();
+  
+  const [currentLanguage, setLanguage] =useState(i18n.language);
+  
+  const changeLanguage = value => {
+    i18n
+      .changeLanguage(value)
+      .then(() => setLanguage(value))
+      .catch(err => console.log(err));
+  };
 
   return (
-    <ImageBackground
-    //   source={require('../../assets/logo.png')}//changement du background image
-      style={styles.backgroundImage}>
         <View style={styles.container}>
         <View style={styles.header}>
         <View style={styles.headertitle}>
           <View style={{justifyContent: 'center'}}>
-            <TouchableOpacity style={{marginHorizontal: 5}}>
+            <TouchableOpacity onPress={()=> navigation.goBack()} style={{marginHorizontal: 5}}>
                 <AntDesign
                   name="left"
                   size={19}
@@ -54,7 +49,7 @@ const ChangeLangue = ({ navigation }) => {
                         color: '#ffffff',
                         fontSize: 20,
                         textAlign: 'left'
-                    }}>Change language</Text>
+                    }}>{t('Change language')}</Text>
                   </View>
           <View style={{width: 20, height: 20}}></View>
           </View>
@@ -67,10 +62,10 @@ const ChangeLangue = ({ navigation }) => {
                         color: '#ffffff',
                         fontSize: 16,
                         textAlign: 'left'
-                    }}>Choose the language of your choice and it will be set as the default language of the app</Text>
+                    }}>{t('Description language')}</Text>
                   </View>
                 <View style={{alignItems: 'center', padding: 8}}>
-                    <TouchableOpacity style={{width: width / 1.1, backgroundColor: '#171B3A', justifyContent: 'center', borderRadius: 12, padding: 10}}>
+                    <TouchableOpacity onPress={() => changeLanguage('en')} style={{width: width / 1.1, backgroundColor: '#171B3A', justifyContent: 'center', borderRadius: 12, padding: 10}}>
                         <View style={{flexDirection: 'row', padding: 5, justifyContent: 'space-between'}}>
                             <View style={{ justifyContent: 'center' }}>
                                 <Text style={{
@@ -80,13 +75,17 @@ const ChangeLangue = ({ navigation }) => {
                                 }}>English</Text>
                             </View>
                             <View style={{justifyContent: 'center'}}>
-                                <View style={{width: 18, height: 18, borderWidth: 2, borderRadius: 50, borderColor: '#cacaca'}}/>
+                                <View style={{width: 18, height: 18, borderWidth: 2, borderRadius: 50, borderColor: '#cacaca', alignItems: 'center', justifyContent: 'center'}}>
+                                  {(currentLanguage == 'en' &&
+                                      <View style={{width: 10, height: 10, backgroundColor: '#FB9DB9', borderRadius: 50}} />
+                                  )}
+                                </View>
                             </View>
                         </View>
                     </TouchableOpacity>
                 </View>
                 <View style={{alignItems: 'center', padding: 8}}>
-                    <TouchableOpacity onPress={() => navigation.navigate('DrawerNavigationRoutes')} style={{width: width / 1.1, backgroundColor: '#171B3A', justifyContent: 'center', borderRadius: 12, padding: 10}}>
+                    <TouchableOpacity onPress={() => changeLanguage('fr')} style={{width: width / 1.1, backgroundColor: '#171B3A', justifyContent: 'center', borderRadius: 12, padding: 10}}>
                         <View style={{flexDirection: 'row', padding: 5, justifyContent: 'space-between'}}>
                             <View style={{ justifyContent: 'center' }}>
                                 <Text style={{
@@ -96,13 +95,17 @@ const ChangeLangue = ({ navigation }) => {
                                 }}>French</Text>
                             </View>
                             <View style={{justifyContent: 'center'}}>
-                                <View style={{width: 18, height: 18, borderWidth: 2, borderRadius: 50, borderColor: '#cacaca'}}/>
+                                <View style={{width: 18, height: 18, borderWidth: 2, borderRadius: 50, borderColor: '#cacaca', alignItems: 'center', justifyContent: 'center'}}>
+                                  {(currentLanguage == 'fr' &&
+                                        <View style={{width: 10, height: 10, backgroundColor: '#FB9DB9', borderRadius: 50}} />
+                                    )}
+                                </View>
                             </View>
                         </View>
                     </TouchableOpacity>
                 </View>
                 <View style={{alignItems: 'center', padding: 8}}>
-                    <TouchableOpacity style={{width: width / 1.1, backgroundColor: '#171B3A', justifyContent: 'center', borderRadius: 12, padding: 10}}>
+                    <TouchableOpacity onPress={() => changeLanguage('ht')} style={{width: width / 1.1, backgroundColor: '#171B3A', justifyContent: 'center', borderRadius: 12, padding: 10}}>
                         <View style={{flexDirection: 'row', padding: 5, justifyContent: 'space-between'}}>
                             <View style={{ justifyContent: 'center' }}>
                                 <Text style={{
@@ -112,13 +115,17 @@ const ChangeLangue = ({ navigation }) => {
                                 }}>Hatian Creole</Text>
                             </View>
                             <View style={{justifyContent: 'center'}}>
-                                <View style={{width: 18, height: 18, borderWidth: 2, borderRadius: 50, borderColor: '#cacaca'}}/>
+                                <View style={{width: 18, height: 18, borderWidth: 2, borderRadius: 50, borderColor: '#cacaca', alignItems: 'center', justifyContent: 'center'}}>
+                                  {(currentLanguage == 'ht' &&
+                                        <View style={{width: 10, height: 10, backgroundColor: '#FB9DB9', borderRadius: 50}} />
+                                    )}
+                                </View>
                             </View>
                         </View>
                     </TouchableOpacity>
                 </View>
                 <View style={{alignItems: 'center', padding: 8}}>
-                    <TouchableOpacity style={{width: width / 1.1, backgroundColor: '#171B3A', justifyContent: 'center', borderRadius: 12, padding: 10}}>
+                    <TouchableOpacity onPress={() => changeLanguage('es')} style={{width: width / 1.1, backgroundColor: '#171B3A', justifyContent: 'center', borderRadius: 12, padding: 10}}>
                         <View style={{flexDirection: 'row', padding: 5, justifyContent: 'space-between'}}>
                             <View style={{ justifyContent: 'center' }}>
                                 <Text style={{
@@ -128,7 +135,11 @@ const ChangeLangue = ({ navigation }) => {
                                 }}>Spanish</Text>
                             </View>
                             <View style={{justifyContent: 'center'}}>
-                                <View style={{width: 18, height: 18, borderWidth: 2, borderRadius: 50, borderColor: '#cacaca'}}/>
+                                <View style={{width: 18, height: 18, borderWidth: 2, borderRadius: 50, borderColor: '#cacaca', alignItems: 'center', justifyContent: 'center'}}>
+                                  {(currentLanguage == 'es' &&
+                                        <View style={{width: 10, height: 10, backgroundColor: '#FB9DB9', borderRadius: 50}} />
+                                    )}
+                                </View>
                             </View>
                         </View>
                     </TouchableOpacity>
@@ -136,7 +147,6 @@ const ChangeLangue = ({ navigation }) => {
             </View>
           </View>
         </View>
-      </ImageBackground>
   );
 };
 
@@ -147,10 +157,10 @@ const styles = StyleSheet.create({
     height: height + height / 1.5,
     resizeMode: 'contain',
     opacity: 1,
-    backgroundColor: '#010629'
   },
   container: {
     flex: 1,
+    backgroundColor: '#010629'
   },
   header: {
     justifyContent: 'center',

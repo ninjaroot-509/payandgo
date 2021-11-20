@@ -244,7 +244,7 @@ const Profile = ({ navigation }) => {
                       </TouchableOpacity>
                   </View>
                   <View style={{padding: 8}}>
-                    <TouchableOpacity style={{width: width / 1.1, backgroundColor: '#171B3A', justifyContent: 'center', borderRadius: 12, padding: 15}}>
+                    <TouchableOpacity onPress={()=> navigation.navigate('ChangeLangue')} style={{width: width / 1.1, backgroundColor: '#171B3A', justifyContent: 'center', borderRadius: 12, padding: 15}}>
                         <View style={{flexDirection: 'row', padding: 5, justifyContent: 'space-between'}}>
                             <View style={{flexDirection: 'row'}}>
                                 <View style={{justifyContent: 'center'}}>

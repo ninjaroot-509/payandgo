@@ -76,7 +76,6 @@ const HomeScreen = ({ navigation }) => {
     if (!accountInfo.details || accountInfo.details.length === 0) {
       setAccountInfo();
     }
-    console.log(accountInfo?.details)
   }, [accountInfo?.details]);
 
   const CardSlide = [
@@ -100,6 +99,16 @@ const HomeScreen = ({ navigation }) => {
       balance_credit: accountInfo?.details?.data?.balance_credit,
       balance_card_int: accountInfo?.details?.data?.balance_card_int,
     },
+    { 
+      id: 3, 
+      account_numbert: accountInfo?.details?.data?.account_numbert, 
+      balance: accountInfo?.details?.data?.balance, 
+      balance_bonus: accountInfo?.details?.data?.balance_bonus, 
+      money_hold: accountInfo?.details?.data?.money_hold, 
+      points_collected: accountInfo?.details?.data?.points_collected,
+      balance_credit: accountInfo?.details?.data?.balance_credit,
+      balance_card_int: accountInfo?.details?.data?.balance_card_int,
+    },
   ];
 
 
@@ -109,22 +118,22 @@ const HomeScreen = ({ navigation }) => {
 
   const showMenu = () => setVisible(true);
 
-  var SI_SYMBOL = ["", "k", "M", "G", "T", "P", "E"];
+  let SI_SYMBOL = ["", "k", "M", "G", "T", "P", "E"];
 
   const abbreviateNumber = (number) => {
 
       // what tier? (determines SI symbol)
-      var tier = Math.log10(Math.abs(number)) / 3 | 0;
+      let tier = Math.log10(Math.abs(number)) / 3 | 0;
 
       // if zero, we don't need a suffix
       if(tier == 0) return number;
 
       // get suffix and determine scale
-      var suffix = SI_SYMBOL[tier];
-      var scale = Math.pow(10, tier * 3);
+      let suffix = SI_SYMBOL[tier];
+      let scale = Math.pow(10, tier * 3);
 
       // scale the number
-      var scaled = number / scale;
+      let scaled = number / scale;
 
       // format number and add suffix
       return scaled.toFixed(1) + suffix;
@@ -211,7 +220,7 @@ const HomeScreen = ({ navigation }) => {
                                 fontSize: 16,
                                 textAlign: 'left',
                               }}>
-                              {item.id === 1? 'Your Balance' : ''}
+                              {item.id === 1? 'Your Balance' : item.id === 2? 'Your Balance card' : item.id === 3? 'Your Money Hold': ''}
                             </Text>
                             <Text
                               style={{
@@ -220,7 +229,7 @@ const HomeScreen = ({ navigation }) => {
                                 fontSize: 32,
                                 textAlign: 'left',
                               }}>
-                              {item.id === 1? 'US$ ' + abbreviateNumber(item.balance) : ''}
+                              {item.id === 1? 'US$ ' + abbreviateNumber(item.balance) : item.id === 2? 'US$ ' + abbreviateNumber(item.balance_credit) : item.id === 3? 'US$ ' + abbreviateNumber(item.money_hold): ''}
                             </Text>
                           </View>
                         <View style={{justifyContent: 'center', padding: 13}}>
@@ -231,7 +240,7 @@ const HomeScreen = ({ navigation }) => {
                               fontSize: 14,
                               textAlign: 'left',
                             }}>
-                            {item.id === 1? 'Account type' : ''}
+                            {item.id === 1? 'Account type' : item.id === 2? 'Account number' : item.id === 3? 'Account number' : ''}
                           </Text>
                           <Text
                             style={{
@@ -240,7 +249,7 @@ const HomeScreen = ({ navigation }) => {
                               fontSize: 20,
                               textAlign: 'left',
                             }}>
-                            {item.id === 1? item.account_numbert : ''}
+                            {item.id === 1? item.account_numbert : item.id === 2? item.account_numbert : item.id === 3? item.account_numbert : ''}
                           </Text>
                         </View>
                       </View>
@@ -393,7 +402,7 @@ const HomeScreen = ({ navigation }) => {
                     </View>
                   </View>
                   <View style={{ alignItems:'center' }}>
-                    <TouchableOpacity style={{backgroundColor: '#313552', width: 70, height: 70, justifyContent: 'center', alignItems: 'center', borderRadius: 50}}>
+                    <TouchableOpacity onPress={()=> navigation.navigate('ManageWallet')} style={{backgroundColor: '#313552', width: 70, height: 70, justifyContent: 'center', alignItems: 'center', borderRadius: 50}}>
                       <MaterialCommunityIcons
                         name="dresser"
                         size={25}
