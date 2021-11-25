@@ -35,10 +35,25 @@ import Carousel from 'react-native-snap-carousel';
 import useUsers from '../../src/state/user/hooks/useUsers';
 import useTransaction from '../../src/state/transaction/hooks/useTransaction';
 import useAccountInfo from '../../src/state/accountInfo/hooks/useAccountInfo';
+import useAllWallets from '../../src/state/allWallet/hooks/useAllWallets';
+import useMyWallets from '../../src/state/myWallet/hooks/useMyWallets';
 import Section from '../Transaction/Section'
 const {width, height} = Dimensions.get('window');
 
 const HomeScreen = ({ navigation }) => {
+  const [allWallet, isLoadingal, setAllWallet] = useAllWallets();
+  const [myWallet, isLoadingmW, setMyWallet] = useMyWallets();
+  useEffect(() => {
+    if (!allWallet.list || allWallet.list.length === 0) {
+      setAllWallet();
+    }
+  }, [allWallet?.list]);
+
+  useEffect(() => {
+    if (!myWallet.list || myWallet.list.length === 0) {
+      setMyWallet();
+    }
+  }, [myWallet?.list]);
 
   const Activity = [
     { id: 1, price: '200', date: '03/12/21' },

@@ -28,19 +28,89 @@ import { Ionicons } from 'react-native-vector-icons';
 import { Entypo } from 'react-native-vector-icons';
 // or any pure javascript modules available in npm
 import { Card } from 'react-native-paper';
+import Modal from 'react-native-modal';
 const {width, height} = Dimensions.get('window');
 
 const AddCash = ({ navigation }) => {
+  const [alertModal, setAlertModal] = useState(false);
 
   return (
     <ImageBackground
     //   source={require('../../assets/logo.png')}//changement du background image
       style={styles.backgroundImage}>
         <View style={styles.container}>
+        <Modal
+          isVisible={alertModal}
+          onRequestClose={() => {
+            setAlertModal(false);
+          }}
+          onBackButtonPress={() => {
+            setAlertModal(false);
+          }}>
+          <View
+            style={{
+              backgroundColor: '#313552',
+              height: 235,
+              borderRadius: 15,
+              alignItems: 'center',
+              justifyContent: 'center'
+            }}>
+            <View style={{ paddingVertical: 20, alignItems: 'center', width: width / 1.4 }}>
+              <Text
+                style={{
+                  textAlign: 'center',
+                  fontWeight: '500',
+                  color: '#ffffff',
+                }}>
+                Choose type of add money wallet
+              </Text>
+            </View>
+            <View style={{}}>  
+                <View
+                style={{
+                }}>
+                <TouchableOpacity
+                  onPress={() => navigation.navigate('')}
+                    style={{
+                    margin: 5,
+                    backgroundColor: '#FB9DB9',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    borderRadius: 8,
+                    height: 45,
+                    width: width / 1.3,
+                    }}>
+                    <Text style={{ color: '#010629', fontWeight: '700', fontSize: 16 }}>Direct Deposit</Text>
+                </TouchableOpacity>
+                </View>
+                <View
+                style={{
+                }}>
+                <TouchableOpacity
+                  onPress={() => {
+                    setAlertModal(false);
+                    navigation.navigate('AddCash2')
+                  }}
+                    style={{
+                    margin: 5,
+                    borderColor: '#FB9DB9',
+                    borderWidth: 1,
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    borderRadius: 8,
+                    height: 45,
+                    width: width / 1.3,
+                    }}>
+                    <Text style={{ color: '#FB9DB9', fontWeight: '700', fontSize: 16 }}>Wallet To Wallet</Text>
+                </TouchableOpacity>
+                </View>
+            </View>
+          </View>
+        </Modal>
         <View style={styles.header}>
         <View style={styles.headertitle}>
           <View style={{justifyContent: 'center'}}>
-            <TouchableOpacity style={{marginHorizontal: 5}}>
+            <TouchableOpacity onPress={()=> navigation.goBack()} style={{marginHorizontal: 5}}>
                 <AntDesign
                   name="left"
                   size={19}
@@ -79,7 +149,7 @@ const AddCash = ({ navigation }) => {
             </View>
             <View style={{paddingVertical: 30}}>
                 <View style={{alignItems: 'center', padding: 8}}>
-                    <TouchableOpacity onPress={() => navigation.navigate('AddCash2')} style={{width: width / 1.1, borderWidth: 1, borderColor: '#B09DFB', justifyContent: 'center', borderRadius: 12, padding: 15}}>
+                    <TouchableOpacity onPress={() => setAlertModal(!alertModal)} style={{width: width / 1.1, borderWidth: 1, borderColor: '#B09DFB', justifyContent: 'center', borderRadius: 12, padding: 15}}>
                         <View style={{flexDirection: 'row', padding: 5, justifyContent: 'space-between'}}>
                             <View style={{}}>
                                 <Text style={{

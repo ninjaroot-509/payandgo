@@ -11,8 +11,15 @@ const config = { headers: { 'Content-Type': 'application/json' } };
   // if (token) config.headers['Authorization'] = `Bearer ${token}`
 
 //parti GET
-const getMyWallet = () =>
-  axios.get(`${url}v1/myWallet`, config).then((res) => res.data);
+const getMyWallet = (token) =>
+  axios.get(`${url}v1/myWallet`, 
+  {
+    headers: {
+        'authorization': `Bearer ${token}`,
+        'Accept' : 'application/json',
+        'Content-Type': 'application/json'
+    }
+  }).then((res) => res.data);
 
 const getMytransactions = (token) => axios.get(`${url}v1/mytransactions`, 
   {
@@ -32,8 +39,14 @@ const getMyBeneficiaries = (token) => axios.get(`${url}v1/myBeneficiaries`,
   }
 }).then((res) => res.data);
 
-const getMyBankData = () =>
-  axios.get(`${url}v1/myBankData`, config).then((res) => res.data);
+const getMyBankData = (token) => axios.get(`${url}v1/myBankData`, 
+{
+  headers: {
+      'authorization': `Bearer ${token}`,
+      'Accept' : 'application/json',
+      'Content-Type': 'application/json'
+  }
+}).then((res) => res.data);
 
 const getAccountInfo = (token) =>
   axios.get(`${url}v1/accountInfo`, 
@@ -45,14 +58,32 @@ const getAccountInfo = (token) =>
     }
   }).then((res) => res.data);
 
-const getAllbank = () =>
-  axios.get(`${url}v1/allbank`, config).then((res) => res.data);
+const getAllbank = (token) => axios.get(`${url}v1/allbank`, 
+{
+  headers: {
+      'authorization': `Bearer ${token}`,
+      'Accept' : 'application/json',
+      'Content-Type': 'application/json'
+  }
+}).then((res) => res.data);
 
-const getAllwallet = () =>
-  axios.get(`${url}v1/allwallet`, config).then((res) => res.data);
+const getAllwallet = (token) => axios.get(`${url}v1/allwallet`, 
+{
+  headers: {
+      'authorization': `Bearer ${token}`,
+      'Accept' : 'application/json',
+      'Content-Type': 'application/json'
+  }
+}).then((res) => res.data);
 
-const getProfilUser = () =>
-  axios.get(`${url}v1/profilUser`, config).then((res) => res.data);
+const getProfilUser = (token) => axios.get(`${url}v1/profilUser`, 
+{
+  headers: {
+      'authorization': `Bearer ${token}`,
+      'Accept' : 'application/json',
+      'Content-Type': 'application/json'
+  }
+}).then((res) => res.data);
 //parti POST
 const postRegistration = (email, country_users, firstname, phone_numbert, lastname, account_numbert_wallet, gender_users, password, password_confirmation) => 
   axios.post(`${url}saveRegistration`,
