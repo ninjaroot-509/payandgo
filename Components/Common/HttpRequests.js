@@ -118,18 +118,22 @@ const postSavePin = (pin_account) =>
           config
         ).then((res) => res.data);
 
-const postProcessPeerToPeer = (code, beneficiaire, account, amount, pin, note) => 
+const postProcessPeerToPeer = (token, note, amount, beneficiaire, pin) => 
         axios.post(`${url}v1/processpeertopeer`,
             JSON.stringify({
-              code: code,
+              code: 'TP2',
               beneficiaire: beneficiaire,
-              account: account,
               amount: amount,
-              pin: pin,
-              note: note
+              note: note,
+              pin: pin
             }),
-            config
-          ).then((res) => res.data);
+            {
+              headers: {
+                  'authorization': `Bearer ${token}`,
+                  'Accept' : 'application/json',
+                  'Content-Type': 'application/json'
+              }
+            }).then((res) => res.data);
 
 const postSaveBeneficiaires = (name_beneficiaires, prenom_beneficaires, phone_numbert, relations_existant) => 
           axios.post(`${url}v1/saveBeneficiaires`,

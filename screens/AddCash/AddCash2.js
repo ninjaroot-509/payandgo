@@ -56,7 +56,7 @@ const AddCash2 = ({ navigation }) => {
         <View style={styles.header}>
         <View style={styles.headertitle}>
           <View style={{justifyContent: 'center'}}>
-            <TouchableOpacity onpress={()=> navigation.goBack()} style={{marginHorizontal: 5}}>
+            <TouchableOpacity onPress={()=> navigation.goBack()} style={{marginHorizontal: 5}}>
                 <AntDesign
                   name="left"
                   size={19}

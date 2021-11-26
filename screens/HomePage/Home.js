@@ -307,7 +307,7 @@ const HomeScreen = ({ navigation }) => {
                     </View>
                   </View>
                   <View style={{ alignItems:'center' }}>
-                    <TouchableOpacity style={{backgroundColor: '#313552', width: 70, height: 70, justifyContent: 'center', alignItems: 'center', borderRadius: 50}}>
+                    <TouchableOpacity onPress={()=> navigation.navigate('TransferFund')} style={{backgroundColor: '#313552', width: 70, height: 70, justifyContent: 'center', alignItems: 'center', borderRadius: 50}}>
                       <MaterialCommunityIcons
                         name="arrow-collapse-up"
                         size={25}
