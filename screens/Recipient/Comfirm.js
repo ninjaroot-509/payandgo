@@ -15,7 +15,8 @@ import {
   AsyncImage,
   Text,
   SearchBar,
-  ImageBackground
+  ImageBackground,
+  Platform
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { useScrollToTop } from '@react-navigation/native';
@@ -31,7 +32,7 @@ import { Card } from 'react-native-paper';
 import Pin from './Pin'
 const {width, height} = Dimensions.get('window');
 
-const Comfirm = ({ navigation, amount, note, beneficiaire }) => {
+const Comfirm = ({ navigation, amount, note, beneficiaire, onPress }) => {
     const [step, setStep] = useState(false);
 
     if (step === false) {
@@ -40,7 +41,7 @@ const Comfirm = ({ navigation, amount, note, beneficiaire }) => {
             <View style={styles.header}>
             <View style={styles.headertitle}>
                 <View style={{justifyContent: 'center'}}>
-                <TouchableOpacity style={{marginHorizontal: 5}}>
+                <TouchableOpacity onPress={onPress} style={{marginHorizontal: 5}}>
                     <AntDesign
                         name="left"
                         size={19}
@@ -152,7 +153,7 @@ const Comfirm = ({ navigation, amount, note, beneficiaire }) => {
         );
     } else {
         return (
-            <Pin amount={amount} note={note} beneficiaire={beneficiaire} />
+            <Pin amount={amount} note={note} beneficiaire={beneficiaire} navigation={navigation} onPress={()=> setStep(false)} />
         )
     }
 };
@@ -165,7 +166,7 @@ const styles = StyleSheet.create({
   },
   header: {
     justifyContent: 'center',
-    height: 90
+    height: 80
   },
   headertitle: {
     flexDirection: 'row',

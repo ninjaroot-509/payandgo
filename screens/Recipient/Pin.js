@@ -15,6 +15,7 @@ import {
   AsyncImage,
   Text,
   SearchBar,
+  Platform,
   ImageBackground
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
@@ -31,15 +32,20 @@ import { Card } from 'react-native-paper';
 import httpRequest from '../../Components/Common/HttpRequests';
 import { getToken } from '../../Components/Common/Auth/Sessions';
 import Modal from 'react-native-modal';
+import useAccountInfo from '../../src/state/accountInfo/hooks/useAccountInfo';
+import useTransaction from '../../src/state/transaction/hooks/useTransaction';
 const {width, height} = Dimensions.get('window');
 
-const AddCash5 = ({ navigation, amount, note, beneficiaire }) => {
+const AddCash5 = ({ navigation, amount, note, beneficiaire, onPress }) => {
+  const [accountInfo, isLoadingA, setAccountInfo] = useAccountInfo();
+  const [transaction, isLoadingT, setTransaction] = useTransaction();
     const [load, setLoad] = useState(false);
     const [pin, setPin] = useState('')
     const [errorr, setErrorr] = useState('')
     const [openModal, setOpenModal] = useState(false);
     const [openModalResultSucc, setOpenModalResultSucc] = useState(false);
     const [openModalResultErr, setOpenModalResultErr] = useState(false);
+    
 
     const handleSubmit = async () => {
         if (amount != '' && note != '' && beneficiaire != '' && pin != '') {
@@ -57,8 +63,13 @@ const AddCash5 = ({ navigation, amount, note, beneficiaire }) => {
                     setOpenModalResultErr(true)
                     setErrorr(res.message)
                 }
+                setAccountInfo()
+                setTransaction()
             }).catch((err)=> {
+                setLoad(false);
                 alert(err)
+                setAccountInfo()
+                setTransaction()
             })
           }
         } else {
@@ -145,7 +156,7 @@ const AddCash5 = ({ navigation, amount, note, beneficiaire }) => {
           <View
             style={{
               backgroundColor: '#313552',
-              height: 290,
+              height: 230,
               borderRadius: 15,
               alignItems: 'center',
               justifyContent: 'center'
@@ -199,7 +210,7 @@ const AddCash5 = ({ navigation, amount, note, beneficiaire }) => {
           <View
             style={{
               backgroundColor: '#313552',
-              height: 290,
+              height: 230,
               borderRadius: 15,
               alignItems: 'center',
               justifyContent: 'center'
@@ -245,7 +256,7 @@ const AddCash5 = ({ navigation, amount, note, beneficiaire }) => {
     <View style={styles.header}>
     <View style={styles.headertitle}>
         <View style={{justifyContent: 'center'}}>
-        <TouchableOpacity onPress={()=> navigation.goBack()} style={{marginHorizontal: 5}}>
+        <TouchableOpacity onPress={onPress} style={{marginHorizontal: 5}}>
             <AntDesign
                 name="left"
                 size={19}
@@ -276,7 +287,13 @@ const AddCash5 = ({ navigation, amount, note, beneficiaire }) => {
         </View>
         <View style={{alignItems: 'center', paddingTop: 45, paddingHorizontal: 17}}>
             <View style={{padding: 7}}>
-                <TouchableOpacity onPress={()=> setOpenModal(true)} activeOpacity={0.8} style={{width: width / 1.1, backgroundColor: load? '#cacaca' : '#FB9DB9', alignItems: 'center', justifyContent: 'center', borderRadius: 10, padding: 15}}>
+                <TouchableOpacity onPress={()=> {
+                    if (pin !== '') {
+                        setOpenModal(true)
+                    } else {
+                        alert('Enter your pin')
+                    }
+                }} activeOpacity={0.8} style={{width: width / 1.1, backgroundColor: load? '#cacaca' : '#FB9DB9', alignItems: 'center', justifyContent: 'center', borderRadius: 10, padding: 15}}>
                 <Text style={{
                     color: '#010629',
                     fontWeight: '700',
@@ -299,7 +316,7 @@ const styles = StyleSheet.create({
   },
   header: {
     justifyContent: 'center',
-    height: 90
+    height: 70
   },
   headertitle: {
     flexDirection: 'row',

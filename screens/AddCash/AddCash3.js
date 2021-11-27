@@ -15,7 +15,8 @@ import {
   AsyncImage,
   Text,
   SearchBar,
-  ImageBackground
+  ImageBackground,
+  Platform
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { useScrollToTop } from '@react-navigation/native';
@@ -35,9 +36,6 @@ const AddCash3 = ({ navigation }) => {
 const phoneInput = useRef(null);
 
   return (
-    <ImageBackground
-      // source={require('../assets/logo.png')}//changement du background image
-      style={styles.backgroundImage}>
         <View style={styles.container}>
         <View style={styles.header}>
         <View style={styles.headertitle}>
@@ -134,30 +132,23 @@ const phoneInput = useRef(null);
               
             </View>
         </View>
-      </ImageBackground>
   );
 };
 
 const styles = StyleSheet.create({
-  backgroundImage: {
-    flex: 1,
-    width: width,
-    height: height + height / 1.5,
-    resizeMode: 'contain',
-    opacity: 1,
-    backgroundColor: '#010629'
-  },
   container: {
-    flex: 1
+    flex: 1,
+    backgroundColor: '#010629',
+    paddingTop: Platform.OS === "ios" ? 0 : Constants.statusBarHeight,
   },
   header: {
     justifyContent: 'center',
-    paddingVertical: 40
+    height: 90
   },
   headertitle: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingHorizontal: 15,
+    paddingHorizontal: 10,
   },
   input: {
     width: width / 1.1,

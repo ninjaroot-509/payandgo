@@ -15,7 +15,8 @@ import {
   AsyncImage,
   Text,
   SearchBar,
-  ImageBackground
+  ImageBackground,
+  Platform
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { useScrollToTop } from '@react-navigation/native';
@@ -35,9 +36,6 @@ const AddCash = ({ navigation }) => {
   const [alertModal, setAlertModal] = useState(false);
 
   return (
-    <ImageBackground
-    //   source={require('../../assets/logo.png')}//changement du background image
-      style={styles.backgroundImage}>
         <View style={styles.container}>
         <Modal
           isVisible={alertModal}
@@ -130,7 +128,7 @@ const AddCash = ({ navigation }) => {
           </View>
         </View>
           <View style={{paddingHorizontal: 17}}>
-            <View style={{paddingVertical: 5, alignItems: 'center'}}>
+            <View style={{paddingVertical: 5, paddingTop: 10, alignItems: 'center'}}>
                 <View style={{padding: 10}}>
                     <Image style={{
                         width: 205,
@@ -170,7 +168,7 @@ const AddCash = ({ navigation }) => {
                         </TouchableOpacity>
                     </View>
                     <View style={{alignItems: 'center', padding: 8}}>
-                        <TouchableOpacity style={{width: width / 1.1, borderWidth: 1, borderColor: '#B09DFB', justifyContent: 'center', borderRadius: 15, padding: 15}}>
+                        <TouchableOpacity onPress={()=> navigation.navigate('AddCashCredit')} style={{width: width / 1.1, borderWidth: 1, borderColor: '#B09DFB', justifyContent: 'center', borderRadius: 15, padding: 15}}>
                             <View style={{flexDirection: 'row', padding: 5, justifyContent: 'space-between'}}>
                                 <View style={{}}>
                                     <Text style={{
@@ -214,30 +212,23 @@ const AddCash = ({ navigation }) => {
             </View>
           </View>
         </View>
-      </ImageBackground>
   );
 };
 
 const styles = StyleSheet.create({
-  backgroundImage: {
-    flex: 1,
-    width: width,
-    height: height + height / 1.5,
-    resizeMode: 'contain',
-    opacity: 1,
-    backgroundColor: '#010629'
-  },
   container: {
     flex: 1,
+    backgroundColor: '#010629',
+    paddingTop: Platform.OS === "ios" ? 0 : Constants.statusBarHeight,
   },
   header: {
     justifyContent: 'center',
-    paddingVertical: 40
+    height: 70
   },
   headertitle: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingHorizontal: 15,
+    paddingHorizontal: 10,
   },
   input: {
     width: width / 1.1,

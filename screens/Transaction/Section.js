@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect} from 'react';
 import {
   View,
   StyleSheet,
@@ -8,9 +8,40 @@ import {
 } from 'react-native';
 import { AntDesign } from 'react-native-vector-icons';
 import moment from 'moment';
+import useUsers from '../../src/state/user/hooks/useUsers';
 const {width, height} = Dimensions.get('window');
 
 const Section = ({ onPress, transac }) => {
+  const [user, isLoading, setUsers] = useUsers();
+
+  useEffect(() => {
+    if (!user.details || user.details.length === 0) {
+      setUsers();
+    }
+  }, [user?.details]);
+
+
+  let SI_SYMBOL = ["", "k", "M", "G", "T", "P", "E"];
+
+  const abbreviateNumber = (number) => {
+
+      // what tier? (determines SI symbol)
+      let tier = Math.log10(Math.abs(number)) / 3 | 0;
+
+      // if zero, we don't need a suffix
+      if(tier == 0) return number;
+
+      // get suffix and determine scale
+      let suffix = SI_SYMBOL[tier];
+      let scale = Math.pow(10, tier * 3);
+
+      // scale the number
+      let scaled = number / scale;
+
+      // format number and add suffix
+      return scaled.toFixed(1) + suffix;
+  }
+
 
   return (
     <TouchableOpacity onPress={onPress} style={{ borderBottomWidth: 0.9, borderColor: '#707070', justifyContent: 'center' }}> 
@@ -49,7 +80,7 @@ const Section = ({ onPress, transac }) => {
                     fontSize: 16,
                     textAlign: 'left',
                 }}>
-                +US$ {transac?.amount}
+                {user?.details?.data?.country_users === '5'? 'Gdes' : '+US$'} {abbreviateNumber(transac?.amount)}
                 </Text>
             </View>
             <View style={{justifyContent: 'center'}}>

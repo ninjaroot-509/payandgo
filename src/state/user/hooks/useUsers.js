@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useStateValue } from '../../index';
-import {getUser} from '../../../../Components/Common/Auth/Sessions';
+import httpRequest from '../../../../Components/Common/HttpRequests';
+import { getToken } from '../../../../Components/Common/Auth/Sessions';
 
 const SET_USER = 'user/SET_USER';
 
@@ -11,7 +12,8 @@ const useUsers = () => {
   const request = async () => {
     setIsLoading(true);
 
-    const response = await getUser()
+    const token = await getToken()
+    const response = await httpRequest.getProfilUser(token)
 
     if (response) {
       dispatch({

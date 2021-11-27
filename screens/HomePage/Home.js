@@ -43,6 +43,8 @@ const {width, height} = Dimensions.get('window');
 const HomeScreen = ({ navigation }) => {
   const [allWallet, isLoadingal, setAllWallet] = useAllWallets();
   const [myWallet, isLoadingmW, setMyWallet] = useMyWallets();
+  const [temp, setTemp] = useState(1);
+
   useEffect(() => {
     if (!allWallet.list || allWallet.list.length === 0) {
       setAllWallet();
@@ -50,21 +52,16 @@ const HomeScreen = ({ navigation }) => {
   }, [allWallet?.list]);
 
   useEffect(() => {
+    setInterval(() => {
+      setTemp((prevTemp) => prevTemp + 1);
+    }, 9000);
+  }, []);
+
+  useEffect(() => {
     if (!myWallet.list || myWallet.list.length === 0) {
       setMyWallet();
     }
   }, [myWallet?.list]);
-
-  const Activity = [
-    { id: 1, price: '200', date: '03/12/21' },
-    { id: 2, price: '200', date: '03/12/21' },
-    { id: 3, price: '200', date: '03/12/21' },
-    { id: 4, price: '200', date: '03/12/21' },
-    { id: 5, price: '200', date: '03/12/21' },
-    { id: 6, price: '200', date: '03/12/21' },
-    { id: 7, price: '200', date: '03/12/21' },
-    { id: 8, price: '200', date: '03/12/21' },
-  ];
 
   const itemWidth = (width - 15) / 2;
   const carouselRef = useRef(null);
@@ -75,7 +72,7 @@ const HomeScreen = ({ navigation }) => {
     if (!user.details || user.details.length === 0) {
       setUsers();
     }
-  }, [user?.details]);
+  }, [temp]);
 
   const [transaction, isLoadingT, setTransaction] = useTransaction();
 
@@ -91,7 +88,7 @@ const HomeScreen = ({ navigation }) => {
     if (!accountInfo.details || accountInfo.details.length === 0) {
       setAccountInfo();
     }
-  }, [accountInfo?.details]);
+  }, [temp]);
 
   const CardSlide = [
     { 
@@ -168,7 +165,7 @@ const HomeScreen = ({ navigation }) => {
                     fontWeight: '700',
                     color: '#ffffff',
                     fontSize: 24,
-                  }}>{user?.details?.firstname}</Text>
+                  }}>{user?.details?.data?.firstname}</Text>
           </View>
           <View style={{justifyContent: 'center'}}>
             <View style={{flexDirection: 'row', justifyContent: 'center'}}>
@@ -244,7 +241,7 @@ const HomeScreen = ({ navigation }) => {
                                 fontSize: 32,
                                 textAlign: 'left',
                               }}>
-                              {item.id === 1? 'US$ ' + abbreviateNumber(item.balance) : item.id === 2? 'US$ ' + abbreviateNumber(item.balance_credit) : item.id === 3? 'US$ ' + abbreviateNumber(item.money_hold): ''}
+                              {item.id === 1? user?.details?.data?.country_users === '5'? 'Gdes ' + abbreviateNumber(item.balance) : 'US$ ' + abbreviateNumber(item.balance) : item.id === 2? user?.details?.data?.country_users === '5'? 'Gdes ' + abbreviateNumber(item.balance_credit) : 'US$ ' + abbreviateNumber(item.balance_credit) : item.id === 3? user?.details?.data?.country_users === '5'? 'Gdes ' + abbreviateNumber(item.money_hold) : 'US$ ' + abbreviateNumber(item.money_hold): ''}
                             </Text>
                           </View>
                         <View style={{justifyContent: 'center', padding: 13}}>

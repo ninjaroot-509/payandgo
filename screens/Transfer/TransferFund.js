@@ -15,7 +15,8 @@ import {
   AsyncImage,
   Text,
   SearchBar,
-  ImageBackground
+  ImageBackground,
+  Platform
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { useScrollToTop } from '@react-navigation/native';
@@ -40,14 +41,11 @@ const TransferFund = ({ navigation }) => {
 
   if (step === false) {
     return (
-      <ImageBackground
-        // source={require('../assets/logo.png')}//changement du background image
-        style={styles.backgroundImage}>
           <View style={styles.container}>
           <View style={styles.header}>
           <View style={styles.headertitle}>
             <View style={{justifyContent: 'center'}}>
-              <TouchableOpacity style={{marginHorizontal: 5}}>
+              <TouchableOpacity onPress={()=> navigation.goBack()} style={{marginHorizontal: 5}}>
                   <AntDesign
                     name="left"
                     size={19}
@@ -143,30 +141,23 @@ const TransferFund = ({ navigation }) => {
                 
               </View>
           </View>
-        </ImageBackground>
     );
   } else {
     return (
-      <ChooseRecipient amount={amount} note={note} />
+      <ChooseRecipient amount={amount} note={note} navigation={navigation} onPress={()=> setStep(false)} />
     )
   }
 };
 
 const styles = StyleSheet.create({
-  backgroundImage: {
-    flex: 1,
-    width: width,
-    height: height + height / 1.5,
-    resizeMode: 'contain',
-    opacity: 1,
-    backgroundColor: '#010629'
-  },
   container: {
-    flex: 1
+    flex: 1,
+    backgroundColor: '#010629',
+    paddingTop: Platform.OS === "ios" ? 0 : Constants.statusBarHeight,
   },
   header: {
     justifyContent: 'center',
-    paddingVertical: 40
+    height: 70
   },
   headertitle: {
     flexDirection: 'row',

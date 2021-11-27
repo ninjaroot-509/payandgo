@@ -15,7 +15,8 @@ import {
   AsyncImage,
   Text,
   SearchBar,
-  ImageBackground
+  ImageBackground,
+  Platform
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { useScrollToTop } from '@react-navigation/native';
@@ -30,17 +31,19 @@ import { Entypo } from 'react-native-vector-icons';
 import { Card } from 'react-native-paper';
 const {width, height} = Dimensions.get('window');
 
-const AddCashCredit2 = ({ navigation }) => {
-
+const AddCashCredit2 = ({ navigation, onPress }) => {
+  const [cardName, setCardName] = useState('');
+  const [cardNumber, setCardNumber] = useState('');
+  const [cardExp, setCardExp] = useState('');
+  const [cardCvv, setCardCvv] = useState('');
+  const [billingAddress, setBillingAddress] = useState('');
+  
   return (
-    <ImageBackground
-      // source={require('../assets/logo.png')}//changement du background image
-      style={styles.backgroundImage}>
         <View style={styles.container}>
         <View style={styles.header}>
         <View style={styles.headertitle}>
           <View style={{justifyContent: 'center'}}>
-            <TouchableOpacity onpress={()=> navigation.goBack()} style={{marginHorizontal: 5}}>
+            <TouchableOpacity onPress={onPress} style={{marginHorizontal: 5}}>
                 <AntDesign
                   name="left"
                   size={19}
@@ -55,6 +58,8 @@ const AddCashCredit2 = ({ navigation }) => {
               <TextInput
                   placeholder={'Card holder name'}
                   placeholderTextColor={'white'}
+                  onChangeText={(cardName) => setCardName(cardName)}
+                  value={cardName}
                   style={styles.input}
                   returnKeyType="next"
                 />
@@ -63,7 +68,10 @@ const AddCashCredit2 = ({ navigation }) => {
               <TextInput
                   placeholder={'Card number'}
                   placeholderTextColor={'white'}
+                  onChangeText={(cardNumber) => setCardNumber(cardNumber)}
+                  value={cardNumber}
                   style={styles.input}
+                  keyboardType = 'numeric'
                   returnKeyType="next"
                 />
             </View>
@@ -73,7 +81,10 @@ const AddCashCredit2 = ({ navigation }) => {
                         <TextInput
                             placeholder={'Exp. date'}
                             placeholderTextColor={'white'}
+                            onChangeText={(cardExp) => setCardExp(cardExp)}
+                            value={cardExp}
                             style={styles.input2}
+                            keyboardType = 'numeric'
                             returnKeyType="next"
                             />
                     </View>
@@ -81,7 +92,10 @@ const AddCashCredit2 = ({ navigation }) => {
                         <TextInput
                             placeholder={'CVV'}
                             placeholderTextColor={'white'}
+                            onChangeText={(cardCvv) => setCardCvv(cardCvv)}
+                            value={cardCvv}
                             style={styles.input2}
+                            keyboardType = 'numeric'
                             returnKeyType="next"
                             />
                     </View>
@@ -91,6 +105,8 @@ const AddCashCredit2 = ({ navigation }) => {
                 <TextInput
                     placeholder={'Add a billing address'}
                     placeholderTextColor={'white'}
+                    onChangeText={(billingAddress) => setBillingAddress(billingAddress)}
+                    value={billingAddress}
                     style={styles.input}
                     returnKeyType="next"
                 />
@@ -98,7 +114,13 @@ const AddCashCredit2 = ({ navigation }) => {
           </View>
           <View style={{alignItems: 'center', paddingVertical: 25, paddingHorizontal: 17}}>
               <View style={{padding: 7}}>
-                <TouchableOpacity onPress={() => navigation.navigate('AddBill')} activeOpacity={0.8} style={{width: width / 1.1, backgroundColor: '#FB9DB9', alignItems: 'center', justifyContent: 'center', borderRadius: 10, padding: 15}}>
+                <TouchableOpacity onPress={() => {
+                        if (cardName != '' && cardNumber != '' && cardExp != '' && cardCvv != '' && billingAddress != '') {
+                          onPress()
+                        } else {
+                          alert("make sure! you complete all fields!")
+                        }
+                      }} activeOpacity={0.8} style={{width: width / 1.1, backgroundColor: '#FB9DB9', alignItems: 'center', justifyContent: 'center', borderRadius: 10, padding: 15}}>
                   <Text style={{
                     color: '#010629',
                     fontWeight: '700',
@@ -109,30 +131,23 @@ const AddCashCredit2 = ({ navigation }) => {
               
             </View>
         </View>
-      </ImageBackground>
   );
 };
 
 const styles = StyleSheet.create({
-  backgroundImage: {
-    flex: 1,
-    width: width,
-    height: height + height / 1.5,
-    resizeMode: 'contain',
-    opacity: 1,
-    backgroundColor: '#010629'
-  },
   container: {
-    flex: 1
+    flex: 1,
+    backgroundColor: '#010629',
+    paddingTop: Platform.OS === "ios" ? 0 : Constants.statusBarHeight,
   },
   header: {
     justifyContent: 'center',
-    paddingVertical: 50
+    height: 76
   },
   headertitle: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingHorizontal: 15,
+    paddingHorizontal: 10,
   },
   input: {
     width: width / 1.1,
@@ -151,6 +166,7 @@ const styles = StyleSheet.create({
     shadowRadius: 2.22,
 
     elevation: 3,
+    color: 'white'
   },
   input2: {
     width: width / 2.33,
@@ -169,6 +185,7 @@ const styles = StyleSheet.create({
     shadowRadius: 2.22,
 
     elevation: 3,
+    color: 'white'
   }
 });
 

@@ -135,12 +135,12 @@ const Profile = ({ navigation }) => {
                     fontWeight: '700',
                     color: '#ffffff',
                     fontSize: 20,
-                  }}>{user?.details?.firstname} {user?.details?.lastname}</Text>
+                  }}>{user?.details?.data?.firstname} {user?.details?.data?.lastname}</Text>
                   <Text style={{
                     fontWeight: '500',
                     color: '#A1A3B0',
                     fontSize: 16,
-                  }}>{user?.details?.email}</Text>
+                  }}>{user?.details?.data?.email}</Text>
                 </View>
                 <View style={{alignItems:'center', paddingVertical: 7}}>
                   <TouchableOpacity onPress={() => navigation.navigate('ProfileUpdate')} style={{width: 130, height: 40, borderWidth: 1, borderRadius: 10, borderColor: '#FB9DB9', alignItems: 'center', justifyContent: 'center'}}>

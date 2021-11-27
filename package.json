@@ -52,7 +52,8 @@
     "react-native-svg": "12.1.1",
     "react-native-tab-view": "^3.1.1",
     "react-native-vector-icons": "^8.1.0",
-    "react-native-web": "0.9.x"
+    "react-native-web": "0.9.x",
+    "react-spring": "^9.3.2"
   },
   "devDependencies": {
     "@babel/core": "^7.12.0",
