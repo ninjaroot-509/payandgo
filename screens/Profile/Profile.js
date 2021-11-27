@@ -156,6 +156,27 @@ const Profile = ({ navigation }) => {
           <View style={{justifyContent: 'center'}}>
               <View style={{alignItems: 'center', borderBottomWidth: 0.5, borderTopWidth: 0.5, borderColor: '#707070', paddingVertical: 18}}>
                   <View style={{padding: 8}}>
+                    <TouchableOpacity onPress={() => navigation.navigate('BankingService')} style={{width: width / 1.1, backgroundColor: '#171B3A', justifyContent: 'center', borderRadius: 12, padding: 15}}>
+                        <View style={{flexDirection: 'row', padding: 5, justifyContent: 'space-between'}}>
+                            <View style={{flexDirection: 'row'}}>
+                                <View style={{justifyContent: 'center'}}>
+                                    <AntDesign name="creditcard" size={20} style={{ color: '#B09DFB' }} />
+                                </View>
+                                <View style={{justifyContent: 'center', paddingHorizontal: 10}}>
+                                    <Text style={{
+                                        color: '#ffffff',
+                                        fontWeight: '700',
+                                        fontSize: 16,
+                                    }}>Banking Services</Text>
+                                </View>
+                            </View>
+                            <View style={{justifyContent: 'center'}}>
+                                <AntDesign name="right" size={20} style={{ color: '#B09DFB' }} />
+                            </View>
+                        </View>
+                      </TouchableOpacity>
+                  </View>
+                  <View style={{padding: 8}}>
                     <TouchableOpacity onPress={() => navigation.navigate('Beneficiary')} style={{width: width / 1.1, backgroundColor: '#171B3A', justifyContent: 'center', borderRadius: 12, padding: 15}}>
                         <View style={{flexDirection: 'row', padding: 5, justifyContent: 'space-between'}}>
                             <View style={{flexDirection: 'row'}}>

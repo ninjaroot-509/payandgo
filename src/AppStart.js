@@ -33,6 +33,7 @@ import AddBeneficiary from '../screens/Beneficiary/AddBeneficiary';
 import AddBeneficiary2 from '../screens/Beneficiary/AddBeneficiary2';
 import CashRequest from '../screens/CashRequest/CashRequest';
 import CashRequestDetail from '../screens/CashRequest/CashRequestDetail';
+import BankingService from '../screens/BankingService/BankingService';
 import TopUp from '../screens/TopUp/TopUp';
 import TopUp2 from '../screens/TopUp/TopUp2';
 import TopUp3 from '../screens/TopUp/TopUp3';
@@ -229,6 +230,11 @@ const AppStart = () => {
         <Stack.Screen
           name="ProfileUpdate"
           component={ProfileUpdate}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="BankingService"
+          component={BankingService}
           options={{ headerShown: false }}
         />
         <Stack.Screen

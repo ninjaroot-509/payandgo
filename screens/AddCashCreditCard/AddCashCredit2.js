@@ -31,19 +31,38 @@ import { Entypo } from 'react-native-vector-icons';
 import { Card } from 'react-native-paper';
 const {width, height} = Dimensions.get('window');
 
-const AddCashCredit2 = ({ navigation, onPress }) => {
+const AddCashCredit2 = ({ navigation, onPress, setCardInfo, goBack }) => {
   const [cardName, setCardName] = useState('');
   const [cardNumber, setCardNumber] = useState('');
   const [cardExp, setCardExp] = useState('');
   const [cardCvv, setCardCvv] = useState('');
   const [billingAddress, setBillingAddress] = useState('');
+  const [saveCard, setSaveCard] = useState(false);
+
+  const dataCard = {
+    cardName: cardName,
+    cardNumber: cardNumber,
+    cardExp: cardExp,
+    cardCvv: cardCvv,
+    billingAddress: billingAddress,
+    saveCard: saveCard
+  }
+
+  const handleSubmit = () => {
+    if (cardName != '' && cardNumber != '' && cardExp != '' && cardCvv != '' && billingAddress != '') {
+      setCardInfo(dataCard)
+      onPress()
+    } else {
+      alert("make sure! you complete all fields!")
+    }
+  }
   
   return (
         <View style={styles.container}>
         <View style={styles.header}>
         <View style={styles.headertitle}>
           <View style={{justifyContent: 'center'}}>
-            <TouchableOpacity onPress={onPress} style={{marginHorizontal: 5}}>
+            <TouchableOpacity onPress={goBack} style={{marginHorizontal: 5}}>
                 <AntDesign
                   name="left"
                   size={19}
@@ -111,16 +130,28 @@ const AddCashCredit2 = ({ navigation, onPress }) => {
                     returnKeyType="next"
                 />
             </View>
+            <View style={{padding: 5}}>
+                <TouchableOpacity onPress={()=> setSaveCard(!saveCard)} style={{flexDirection: 'row'}}>
+                  <View style={{paddingRight: 10}}>
+                      <View style={{width: 18, height: 18, borderWidth: 2, borderRadius: 5, borderColor: '#cacaca', alignItems: 'center', justifyContent: 'center'}}>
+                        {(saveCard === true &&
+                              <View style={{width: 10, height: 10, backgroundColor: '#FB9DB9', borderRadius: 2}} />
+                          )}
+                      </View>
+                  </View>
+                  <View>
+                    <Text style={{
+                      color: '#ffffff',
+                      fontWeight: '700',
+                      fontSize: 14,
+                    }}>save card</Text>
+                  </View>
+                </TouchableOpacity>
+            </View>
           </View>
           <View style={{alignItems: 'center', paddingVertical: 25, paddingHorizontal: 17}}>
               <View style={{padding: 7}}>
-                <TouchableOpacity onPress={() => {
-                        if (cardName != '' && cardNumber != '' && cardExp != '' && cardCvv != '' && billingAddress != '') {
-                          onPress()
-                        } else {
-                          alert("make sure! you complete all fields!")
-                        }
-                      }} activeOpacity={0.8} style={{width: width / 1.1, backgroundColor: '#FB9DB9', alignItems: 'center', justifyContent: 'center', borderRadius: 10, padding: 15}}>
+                <TouchableOpacity onPress={handleSubmit} activeOpacity={0.8} style={{width: width / 1.1, backgroundColor: '#FB9DB9', alignItems: 'center', justifyContent: 'center', borderRadius: 10, padding: 15}}>
                   <Text style={{
                     color: '#010629',
                     fontWeight: '700',

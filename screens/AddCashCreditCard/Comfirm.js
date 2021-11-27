@@ -32,7 +32,7 @@ import { Card } from 'react-native-paper';
 import Pin from './Pin'
 const {width, height} = Dimensions.get('window');
 
-const Comfirm = ({ navigation, amount, note, cardInfo, onPress }) => {
+const Comfirm = ({ navigation, amount, cardInfo, onPress }) => {
     const [step, setStep] = useState(false);
 
     if (step === false) {
@@ -85,7 +85,7 @@ const Comfirm = ({ navigation, amount, note, cardInfo, onPress }) => {
                             fontWeight: '700',
                             color: '#ffffff',
                             fontSize: 16,
-                        }}>{cardInfo.name}</Text>
+                        }}>{cardInfo.cardName}</Text>
                     </View>
                     
                     <View style={{paddingVertical: 8}}>
@@ -154,7 +154,7 @@ const Comfirm = ({ navigation, amount, note, cardInfo, onPress }) => {
         );
     } else {
         return (
-            <Pin amount={amount} note={note} cardInfo={cardInfo} navigation={navigation} onPress={()=> setStep(false)} />
+            <Pin amount={amount} cardInfo={cardInfo} navigation={navigation} onPress={()=> setStep(false)} />
         )
     }
 };

@@ -191,7 +191,7 @@ const AddCashCredit = ({ navigation }) => {
     );
   } else if (step === 'addcard') {
     return (
-      <AddCashCredit2 onPress={()=> setStep('amount')} />
+      <AddCashCredit2 onPress={()=> setStep('comfirm')} goBack={()=> setStep('amount')} setCardInfo={setCardInfo} />
     )
   } else if (step === 'comfirm') {
     return (
