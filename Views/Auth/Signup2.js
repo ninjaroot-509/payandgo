@@ -29,71 +29,91 @@ import { Entypo } from 'react-native-vector-icons';
 // or any pure javascript modules available in npm
 import { Card } from 'react-native-paper';
 import PhoneInput from 'react-native-phone-number-input';
+import Signup3 from './Signup3.1'
 const {width, height} = Dimensions.get('window');
 
-const Signup2 = ({ navigation }) => {
+const Signup2 = ({ navigation, email, password }) => {
     const phoneInput = useRef(null);
+    const [phone, setPhone] = useState('');
+    const [formattedValue, setFormattedValue] = useState('');
+    const [referalCode, setReferalCode] = useState('');
+    const [step, setStep] = useState(false);
 
-  return (
-    <ImageBackground
-      // source={require('../assets/logo.png')}//changement du background image
-      style={styles.backgroundImage}>
-        <View style={styles.container}>
-          <View style={{paddingVertical: 90, paddingHorizontal: 17}}>
-            <View style={{alignItems: 'center', paddingBottom: 100}}>
-              <View style={{width: width / 1.8, height: 3.5, backgroundColor: '#313552', justifyContent: 'center'}}>
-                <View style={{width: width / 5, height: 3.5, backgroundColor: '#B09DFB'}} />
+    const handleNext = () => {
+      if (phone != '' && formattedValue != '' ) {
+        setStep(true)
+      } else {
+        alert('all fields is require')
+      }
+    }
+
+    if (step === false) {
+      return (
+        <ImageBackground
+          // source={require('../assets/logo.png')}//changement du background image
+          style={styles.backgroundImage}>
+            <View style={styles.container}>
+              <View style={{paddingVertical: 90, paddingHorizontal: 17}}>
+                <View style={{alignItems: 'center', paddingBottom: 100}}>
+                  <View style={{width: width / 1.8, height: 3.5, backgroundColor: '#313552', justifyContent: 'center'}}>
+                    <View style={{width: width / 5, height: 3.5, backgroundColor: '#B09DFB'}} />
+                  </View>
+                </View>
+                <View style={{alignItems: 'center', padding: 8}}>
+                    <PhoneInput
+                    containerStyle={{
+                      width: width / 1.1,
+                      height: 50,// J'ai changé pour quon que le +33 sois bien visible 
+                      backgroundColor: '#313552',
+                      borderRadius: 7
+                    }}
+                    textContainerStyle={{ backgroundColor: '#313552', color: 'white', borderRadius: 7 }}
+                    textInputStyle={{ color: 'white' }}
+                    codeTextStyle={{ color: 'white' }}
+                    flagButtonStyle={{ color: 'white' }}
+                    ref={phoneInput}
+                    defaultValue={phone}
+                    defaultCode="HT"
+                    layout="first"
+                    onChangeText={(phone) => {
+                      setPhone(phone);
+                    }}
+                    onChangeFormattedText={(text) => {
+                      setFormattedValue(text);
+                    }}
+                    // autoFocus
+                  />
+                </View>
+                <View style={{alignItems: 'center', padding: 8}}>
+                  <TextInput
+                      placeholder={'Referal code'}
+                      placeholderTextColor={'white'}
+                      onChangeText={(referalCode) => setReferalCode(referalCode)}
+                      value={referalCode}
+                      style={styles.input}
+                      returnKeyType="next"
+                    />
+                </View>
               </View>
+              <View style={{alignItems: 'center', paddingHorizontal: 17}}>
+                  <View style={{padding: 7}}>
+                    <TouchableOpacity onPress={handleNext} activeOpacity={0.8} style={{width: width / 1.1, backgroundColor: '#FB9DB9', alignItems: 'center', justifyContent: 'center', borderRadius: 10, padding: 15}}>
+                      <Text style={{
+                        color: '#010629',
+                        fontWeight: '700',
+                        fontSize: 14,
+                      }}>Next</Text>
+                    </TouchableOpacity>
+                  </View>
+                </View>
             </View>
-            <View style={{alignItems: 'center', padding: 8}}>
-                <PhoneInput
-                containerStyle={{
-                  width: width / 1.1,
-                  height: 50,// J'ai changé pour quon que le +33 sois bien visible 
-                  backgroundColor: '#313552',
-                  borderRadius: 7
-                }}
-                textContainerStyle={{ backgroundColor: '#313552', color: 'white', borderRadius: 7 }}
-                textInputStyle={{ color: 'white' }}
-                codeTextStyle={{ color: 'white' }}
-                flagButtonStyle={{ color: 'white' }}
-                ref={phoneInput}
-                defaultValue={''}
-                defaultCode="HT"
-                layout="first"
-                // onChangeText={(text) => {
-                //   setPhone(text);
-                // }}
-                // onChangeFormattedText={(text) => {
-                //   setFormattedValue(text);
-                // }}
-                // autoFocus
-              />
-            </View>
-            <View style={{alignItems: 'center', padding: 8}}>
-              <TextInput
-                  placeholder={'Referal code'}
-                  placeholderTextColor={'white'}
-                  secureTextEntry={true}
-                  style={styles.input}
-                  returnKeyType="next"
-                />
-            </View>
-          </View>
-          <View style={{alignItems: 'center', paddingHorizontal: 17}}>
-              <View style={{padding: 7}}>
-                <TouchableOpacity onPress={() => navigation.navigate('Signup3')} activeOpacity={0.8} style={{width: width / 1.1, backgroundColor: '#FB9DB9', alignItems: 'center', justifyContent: 'center', borderRadius: 10, padding: 15}}>
-                  <Text style={{
-                    color: '#010629',
-                    fontWeight: '700',
-                    fontSize: 14,
-                  }}>Next</Text>
-                </TouchableOpacity>
-              </View>
-            </View>
-        </View>
-      </ImageBackground>
-  );
+          </ImageBackground>
+      );
+    } else {
+      return (
+        <Signup3 onPress={()=> setStep(false)} email={email} password={password} phone={phone} formattedValue={formattedValue} referalCode={referalCode} />
+      )
+    }
 };
 
 const styles = StyleSheet.create({
@@ -125,6 +145,7 @@ const styles = StyleSheet.create({
     shadowRadius: 2.22,
 
     elevation: 3,
+    color: 'white'
   }
 });
 

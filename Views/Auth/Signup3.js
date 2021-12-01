@@ -40,7 +40,7 @@ const Signup3 = ({ navigation }) => {
           <View style={{paddingVertical: 80, paddingHorizontal: 17}}>
             <View style={{alignItems: 'center', paddingBottom: 100}}>
               <View style={{width: width / 1.8, height: 3.5, backgroundColor: '#313552', justifyContent: 'center'}}>
-                <View style={{width: width / 5, height: 3.5, backgroundColor: '#B09DFB'}} />
+                <View style={{width: width / 3, height: 3.5, backgroundColor: '#B09DFB'}} />
               </View>
             </View> 
             <View style={{paddingVertical: 5, alignItems: 'center'}}>
